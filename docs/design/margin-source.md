@@ -43,12 +43,23 @@ boundary is invisible to the subset loop and visible to the full one.
 ## What the full-margin loop does differently
 
 A full-matrix margin does not depend on the selection, so it does not change
-between rounds. The fragile set is therefore constant, the same reads are
-boosted every round, and their weights grow geometrically until the selection
-stops moving, at which point the loop stops on its repeat check. The full
-source is a one-shot reweighting with a fixed target, not an iterative one.
-That is a consequence of the definition and it is reported rather than fixed:
-an oracle that had to be re-measured per round would be a different oracle.
+between rounds. The fragile set is therefore constant and the same reads are
+boosted every round, their weights growing geometrically until the selection
+stops moving, at which point the loop stops on its repeat check.
+
+This was first written down here as the prediction that the full source is a
+one-shot reweighting rather than an iterative one. That prediction is wrong.
+Measured on the instances of `benchmark_margin_confound.py`, the full source
+runs 2.85 to 3.20 rounds of a 4-round cap against 3.35 to 3.90 for the subset
+source, and its selection moves in 15 to 18 of 20 instances. A constant
+fragile set still admits several distinct selections, because the boost is
+multiplicative and each round pushes a different read past the coverage cap.
+
+The round counts do differ, though, and more rounds is a weak advantage on its
+own: the loop keeps the best round it has seen. Any comparison between the two
+sources therefore has to hold the round budget fixed, which is why the
+benchmark reports a matched pair at one reweight each next to the full-cap
+numbers.
 
 ## What settles OQ-10
 
