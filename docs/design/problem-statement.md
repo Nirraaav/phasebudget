@@ -29,7 +29,10 @@ Every read is trimmed to its called alleles, so its span is the interval
 
 A `-` strictly inside the span is an internal gap. The span, gaps included, is
 what consumes coverage: a read that skips a variant in the middle still ties
-the variants on either side of it together.
+the variants on either side of it together, and the dynamic program still
+carries its state there. `docs/design/coverage-convention.md` states the
+alternative convention, shows that it makes the linear relaxation fractional
+and the selection problem NP-hard, and fixes this one as the contract.
 
 ## 2. The objective
 

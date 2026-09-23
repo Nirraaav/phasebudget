@@ -53,6 +53,40 @@ errors. It is the number that stops a method from buying N50 by extending
 blocks through regions it cannot phase: a long block with a switch in the
 middle scores as two short ones.
 
+## The four levels, and why they stay apart
+
+A read-selection method is measured at four levels, and a method that wins one
+can lose another. They are reported in separate columns and never combined.
+
+1. **Selection objective.** What the selector scored, under the base weights.
+   Reported as a fraction of the certified optimum from `select_optimal`, so
+   the quotient is an optimality gap. A selector that maximizes something else
+   also gets a column for its own objective, `min_coverage` for the
+   maximum-minimum-coverage selector and `distinct_variants_covered` for the
+   Fischer and Marschall slice, so it is not scored only against a target it
+   was not aiming at.
+2. **Runtime.** Selection time and solve time, separately. Exact selection is
+   worth nothing if it costs more than the solve it enables, and the two are
+   different orders of magnitude at different caps.
+3. **wMEC cost**, scored against the full read set.
+4. **Switch error**, with the phased fraction beside it.
+
+### wMEC cost is comparable only on a fixed read set
+
+The cost of a haplotype on the reads a selector retained is not a quality
+measure and must never be reported as one. Discarding a read removes its
+corrections from the sum, so keeping fewer reads lowers the cost by itself: in
+`benchmarks/benchmark_heuristic_gap.py` random selection keeps 26 reads and
+scores 19.27 on them, against 21.94 for exact selection on 30 reads, while
+phasing three times worse. Every cross-selector wMEC comparison here scores the
+reported haplotype against every read, by `FragmentMatrix.cost` on the full
+matrix. The retained-set number is printed next to it so the difference is
+visible rather than argued.
+
+The same rule applies to the selection objective under reweighting. The
+adaptive loop changes the weights, so its selections are scored under the base
+weights whenever it is compared with anything else.
+
 ## What is deliberately absent
 
 There is no composite accuracy-completeness score. A method that phases half
