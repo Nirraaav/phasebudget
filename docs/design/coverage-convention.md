@@ -61,14 +61,17 @@ linear relaxation is integral and a min-cost flow solves the problem.
 `docs/design/selection-integrality.md` writes the flow out. Sections 4 and 5
 below show that all of that fails under the called convention.
 
-### It agrees with the accounting in the WhatsHap paper
+### It agrees with WhatsHap's accounting
 
 Patterson et al. 2015 define `F(j)` as the fragments covering column `j` and
-store `2^(|F(j)|-1)` entries for it. A fragment with an internal hole covers
-the column, so `|F(j)|` is span coverage. The quotation is in
-`docs/literature/01-prior-art-matrix.md` section B. This is a consistency
-note, not the reason: the reason is the previous two subsections, which hold
-whatever any other tool does.
+store `2^(|F(j)|-1)` entries for it. The deployed selector agrees, and this is
+checked against source rather than read off a paper: in `whatshap/readselect.pyx`
+at commit `1f92cf6` (22 Sep 2026) a read is admitted only if
+`coverages.max_coverage_in_range(begin, end) < max_cov`, where `begin` and `end`
+are its first and last variant, and `CovMonitor.add_read` in
+`whatshap/coverage.py` increments every position of `range(begin, end)`. That
+is span coverage, holes included. This is a consistency note, not the reason:
+the reason is the previous two subsections.
 
 ## 3. The two conventions are ordered
 
@@ -137,43 +140,49 @@ independent set on every graph up to five vertices, both directions: optimal
 weight equals independence number, and every feasible selection is an
 independent set.
 
-**How many holes this needs.** A read in the reduction calls `deg(v)` variants
-and its called positions form up to `deg(v)` runs. Maximum independent set is
-NP-hard on cubic graphs (Garey, Johnson and Stockmeyer 1976, status
-`recalled`), so the reduction already bites when every read is a union of at
-most three runs of called alleles. The isolated-vertex exclusion is free:
-isolated vertices join every maximum independent set and can be deleted first.
+**How many holes this needs: one.** The reduction above needs up to
+`deg(v) - 1` holes per read. The literature settles the rest.
+Bar-Yehuda, Halldórsson, Naor, Shachnai and Shapira, "Scheduling split
+intervals", SIAM J. Comput. 36(1):1-15, 2006, Corollary 2.3: maximum
+independent set is APX-hard on unweighted (2,2)-union graphs, where every
+vertex is one segment of length 2 on each of two lines. Lay the second line to
+the right of the first. Each vertex becomes a read that calls two adjacent
+variants, skips a gap, and calls two more, which is exactly one hole run, and
+two reads share a called variant exactly when the vertices conflict.
+`phasebudget.gapped.two_union_instance` builds the embedding and
+`tests/test_gapped.py` checks conflict preservation on 300 random instances.
 
-## 6. What is open, and what is merely unimplemented
+So the called convention is APX-hard, not merely NP-hard, already when every
+read has one hole and calls four alleles. Earlier NP-hardness for 2-interval
+independent set is Bafna, Narayanan and Ravi 1996 and Vialette 2004, cited
+through Bar-Yehuda et al. The hardness at cap 1 carries to every fixed cap
+`c`: add `c - 1` hole-free reads spanning everything with weight larger than
+the total, which any optimum keeps and which use up `c - 1` of the cap.
 
-**Open: one hole.** The reduction above needs two holes in a read, that is,
-three runs. A read with a single hole is a union of two intervals, and the
-selection problem with `c = 1` is then maximum independent set in a 2-union
-graph. The scheduling literature on split intervals is where the answer is, if
-there is one: Bar-Yehuda, Halldórsson, Naor, Shachnai and Shapira on
-scheduling split intervals is the row to check, and it is `recalled`, so
-nothing here may cite it yet. Until it is read, the one-hole case is open in
-this repository, and it is the boundary worth owning: the hole-free case is in
-P by section 2, three runs is NP-hard by section 5, and two runs is unknown.
+This means the hardness result in this section is a short corollary of known
+results, not a theorem this project owns. The earlier version of this page
+called the one-hole case open; it was not, and the review that found this is
+recorded in `WORKLOG.md` under 24 Sep.
+
+## 6. What is left
+
+**Algorithms, not complexity.** Bar-Yehuda et al. give a `2t`-approximation
+for independent set in `t`-interval graphs, which is the cap-1 case with
+`t - 1` holes per read, and "Scheduling split intervals with non-uniform
+demands" (Discrete Optimization, 2020, status `recalled`) extends that line
+towards capacities. Whether any of it beats the span convention's exact
+answer in weight on phasing-shaped instances is a measurement, and it is not
+taken.
 
 **Unimplemented, not open: recognizing the easy instances.** Total
-unimodularity of a given 0-1 matrix is decidable in polynomial time by
-Seymour's decomposition theorem (status `recalled`), and the special case
-where the called-incidence matrix has the consecutive-ones property under some
-permutation of the variants is decidable in linear time by PQ-trees (Booth and
-Lueker 1976, status `recalled`). In that special case the permutation
-relabels the instance into a span instance and `select_optimal` answers it
-exactly. Neither recognizer is implemented here and neither needs to be for
-any deliverable. Note the direction of the implication: consecutive ones gives
-total unimodularity gives integrality, and none of the three reverses, so a
-matrix failing the consecutive-ones test may still have an integral
-relaxation.
+unimodularity of a 0-1 matrix is decidable in polynomial time by Seymour's
+decomposition theorem (status `recalled`), and consecutive ones under some
+permutation by PQ-trees (Booth and Lueker 1976, status `recalled`). Neither is
+implemented and no deliverable needs either.
 
 **Measurable now.** By section 3 the span convention leaves
-`OPT_called(c) - OPT_span(c)` of weight on the table. That difference is
-computable at benchmark scale by solving the called-convention program as a
-0-1 program, and it is the honest cost of the convention this project chose.
-It has not been measured.
+`OPT_called(c) - OPT_span(c)` of weight on the table. It is computable by 0-1
+program at benchmark scale and has not been measured.
 
 ## 7. The rule this leaves
 
