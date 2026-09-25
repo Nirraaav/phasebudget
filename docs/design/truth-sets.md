@@ -57,3 +57,25 @@ genotyping errors, which GIAB's Mendelian filtering already reduces. It is
 independent of every read-based phaser, which is the reason to use it.
 Adjacent-pair switch error against it has to be computed over the sites it
 phases, skipping the rest, as `whatshap compare` does within a phase set.
+
+## Where the inputs come from
+
+Downloaded on 25 September 2026 from the GIAB release tree,
+`https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/`,
+keeping the header and chromosome 20 of each file:
+
+| local file in `data/giab/` | source under the release tree |
+|---|---|
+| `HG002_chr20_v4.2.1.vcf.gz` | `HG002_NA24385_son/NISTv4.2.1/GRCh38/HG002_GRCh38_1_22_v4.2.1_benchmark.vcf.gz` |
+| `HG003_chr20_v4.2.1.vcf.gz` | `HG003_NA24149_father/NISTv4.2.1/GRCh38/HG003_GRCh38_1_22_v4.2.1_benchmark.vcf.gz` |
+| `HG004_chr20_v4.2.1.vcf.gz` | `HG004_NA24143_mother/NISTv4.2.1/GRCh38/HG004_GRCh38_1_22_v4.2.1_benchmark.vcf.gz` |
+| `HG00{2,3,4}_chr20_v4.2.1.bed` | the matching `..._benchmark_noinconsistent.bed` |
+| `HG002_chr20_hifiasm_phasetransfer.vcf.gz` | `HG002_NA24385_son/NISTv4.2.1/GRCh38/SupplementaryFiles/HG002_GRCh38_1_22_v4.2.1_benchmark_hifiasm_v11_phasetransfer.vcf.gz` |
+| `HG002_chr20_StrandSeqANDTrio.vcf.gz` | `HG002_NA24385_son/NISTv4.2.1/GRCh38/SupplementaryFiles/HG002_GRCh38_1_22_v4.2.1_benchmark_phased_MHCassembly_StrandSeqANDTrio.vcf.gz` |
+
+Each VCF was streamed through `zcat | awk '/^#/ || $1=="chr20"' | gzip`, and
+each BED through `awk '$1=="chr20"'`. The chromosome-20 record counts were
+85,951 for HG002 and both phased files, 84,252 for HG003 and 86,456 for
+HG004; the BEDs have 10,192, 11,601 and 11,438 intervals. `data/` is not
+tracked, so these two paragraphs are the record of what the numbers in
+`WORKLOG.md` were computed from.
