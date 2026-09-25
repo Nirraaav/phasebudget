@@ -21,6 +21,15 @@ A block phased entirely opposite to the truth has no switch errors. That is the
 point of measuring relations rather than alleles: which haplotype is called
 first is not part of the answer.
 
+A real truth set does not phase every variant; the transmission truth of
+`docs/design/truth-sets.md` phases 79.5 per cent of HG002's heterozygous SNVs
+on chromosome 20. A variant the truth leaves as `None` is skipped: the pairs
+compared are consecutive variants of a predicted block that the truth also
+phases, so a skipped variant can neither cause nor hide a switch between its
+neighbours. `comparable_pairs(phasing, truth)` is the denominator under that
+rule. This is how `whatshap compare` counts, and with a complete truth it
+changes nothing.
+
 ## Flip error
 
 Two switches at consecutive comparable pairs put one variant on the wrong
