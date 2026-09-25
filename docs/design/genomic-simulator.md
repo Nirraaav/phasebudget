@@ -69,3 +69,34 @@ rather than a length distribution, error is independent across bases, variant
 sites are known in advance and are all truly heterozygous, and there is no
 reference bias, no mapping error, and no indel. It exists to make one axis
 measurable, not to be realistic.
+
+## Errors the base qualities do not report
+
+Every error above is independent and reported: a call with error probability
+`e` carries the weight `log((1-e)/e)`. That is the most favourable case for
+every method here, and for read merging most of all, since two reads that
+agree are then unlikely to share an error. Real long reads also make errors
+their qualities do not describe. Two kinds are simulated, both off by default,
+and when off the simulator draws no extra random numbers, so every earlier
+instance is reproduced exactly; `tests/test_simulate.py` pins three of them
+by fingerprint.
+
+**Systematic sites.** A fraction `systematic_rate` of variant sites is chosen,
+and each is given a biased allele. A read covering such a site reports the
+biased allele with probability `systematic_strength`, whichever haplotype it
+came from, and otherwise follows the ordinary error process. The weight is the
+ordinary one, so the qualities are overconfident exactly there. This is the
+signature of mapping artefacts and context-specific sequencing errors: reads
+from both haplotypes agree on the same wrong allele, which makes two reads
+from different haplotypes look alike to a merging rule and pulls MEC toward a
+wrong column consensus.
+
+**Bursts.** With probability `burst_rate` a read carries one burst: a
+contiguous run of `burst_length` of its variants, placed uniformly, over which
+the true error probability is `burst_error` while the weights stay those of
+the ordinary process. Errors inside a burst are independent of each other but
+all unreported, which is how a low-quality stretch or a local misalignment of
+one read looks.
+
+`SimulatedInstance.systematic` lists the systematic sites, so a benchmark can
+tell errors the model could have known about from ones it could not.
