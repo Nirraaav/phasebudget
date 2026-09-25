@@ -1,0 +1,52 @@
+# Accepting the adaptive loop's rounds window by window
+
+## The problem
+
+`adaptive_selection` keeps the round whose haplotype has the lowest wMEC
+against the full matrix. At 60 variants that is the right rule. At chromosome
+scale a reweighting round repairs some regions and disturbs others, and a
+round is kept only if the repairs outweigh the disturbances over the whole
+chromosome. `WORKLOG.md` records the consequence: with the scale-free fragile
+rule the loop improved on static selection in 6 of 9 cells, by small amounts,
+and a traced instance showed round 1 lowering switch error while later rounds
+raised the global cost.
+
+## Stitched acceptance
+
+Let `H_0, ..., H_R` be the haplotypes of the rounds, each the optimum of its
+own selected subset. Cut the variants into consecutive windows of `W`
+variants. For each window `w` and round `r`, the local cost `L_w(r)` is the
+full-matrix wMEC, minimized over read assignment, of the reads whose span lies
+inside `w`, scored against `H_r` restricted to `w`. The stitched haplotype
+takes, in each window, the round with the smallest local cost, ties to the
+lower round index.
+
+Pieces from different rounds meet at window junctions, and each piece is
+defined only up to complementation, so a junction needs a relation. Windows
+are joined left to right: the piece for window `w+1` is taken as is or
+complemented, whichever gives the reads that span the junction the lower
+full-matrix cost over the variants already built plus window `w+1`. Reads
+that span the junction carry the only evidence about it, so this is the
+evidence-based choice.
+
+Last, the stitched haplotype's full-matrix wMEC is compared with the best
+round's, and the lower is returned. Stitching therefore never reports a
+haplotype worse under the full matrix than the global rule would, which
+`tests/test_adaptive.py` checks; whether it phases better is a measurement.
+
+## What is reported
+
+The result's `solution` holds the returned haplotype, its full-matrix cost,
+and the full-matrix best assignment. `support` is the union of the reads
+selected by the rounds that supplied a window; phase blocks for evaluation
+come from `support`, since those are the reads whose evidence the haplotype
+rests on. With the global rule, `support` is the kept round's selection, so
+the two rules are evaluated the same way.
+
+## Limits
+
+The windows are fixed, not chosen by the data, and `W` is a parameter;
+`W = 50` is the default and a sensitivity check belongs to milestone 4. The
+stitched haplotype is not the wMEC optimum of any read set; it is a
+composition of optima scored against all the reads, which is the same
+yardstick the global rule uses.
