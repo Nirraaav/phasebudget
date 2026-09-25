@@ -67,10 +67,35 @@ does not exist.
   correct prior, which it partly is: the sites were called heterozygous for a
   reason and most of them are.
 
-## The limit that is not removable here
+## The general-model dynamic program
 
-`solve_bipartition_bruteforce` enumerates all `2^n` read bipartitions, so this
-comparison runs on ten to sixteen reads. The regime is far below anything the
-rest of the project measures, and no result from it transfers upward on its
-own. A general-model dynamic program would fix this and does not exist in the
-repository; WhatsHap has one, which is the natural external check.
+`solve_bipartition_bruteforce` enumerates all `2^n` read bipartitions, so the
+first comparison ran on ten to sixteen reads. `phasebudget.general` removes
+that limit with the WhatsHap recurrence in its general form.
+
+The state at variant `j` is a bipartition of the reads active at `j`, a mask
+`S` whose set bits are the reads on side 1; there is no allele bit, because the
+two sides choose their alleles independently. For a read `i` active at `j`,
+`c0[i]` is the weight of changing its call to 0 and `c1[i]` the weight of
+changing it to 1, both zero at an internal gap. The column cost is
+
+```text
+cost_j(S) = min(C0 - A0(S), C1 - A1(S)) + min(A0(S), A1(S)),
+A0(S) = sum over i in S of c0[i],   A1(S) = sum over i in S of c1[i],
+```
+
+with `C0` and `C1` the sums over all active reads: side 0 is corrected to its
+cheaper consensus and so is side 1. The recurrence is the complementary one
+with this cost:
+
+```text
+F_j(S) = cost_j(S) + min over S' at j-1 agreeing with S on shared reads of F_(j-1)(S').
+```
+
+A bipartition and its complement cost the same, so the optimum is found twice
+and the traceback returns one of them. The oracle is
+`solve_bipartition_bruteforce`; `tests/test_general.py` requires equal costs
+on random instances, including instances with genotype errors, and checks that
+the returned assignment achieves the cost. It is `O(n 2^k)` for `n` variants
+and `k` reads active at once, like the complementary pass, and is written in
+Python only, which is enough for the coverages OQ-7 needs.
