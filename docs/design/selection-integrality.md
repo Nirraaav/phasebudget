@@ -15,10 +15,12 @@ subject to  sum_(r : l_r <= j <= u_r) x_r <= c    for j = 0, ..., m-1
 
 Write the constraint matrix `A` with `A_(j,r) = 1` when read `r` covers variant
 `j`. Because a read covers a contiguous run of variants, the ones in every
-column of `A` are consecutive. A 0-1 matrix with consecutive ones in each
-column is an interval matrix, and every interval matrix is totally unimodular
-(Hoffman and Kruskal 1956; see Schrijver, *Theory of Linear and Integer
-Programming*, section 19.3). Every vertex of `{x : Ax <= c1, 0 <= x <= 1}` is
+column of `A` are consecutive. Arkin and Silverberg 1987 prove, in the Lemma
+of their section 2, that a matrix of this form is totally unimodular; theirs is
+the clique-by-job matrix of an interval graph, which is `A` with maximal
+cliques in place of variants. The row form of the same fact is Corollary 8.4c
+of Schrijver's lecture notes *A Course in Combinatorial Optimization*, and
+total unimodularity is closed under transposition. Every vertex of `{x : Ax <= c1, 0 <= x <= 1}` is
 therefore integral, and solving the linear relaxation solves the integer
 program.
 
@@ -33,7 +35,9 @@ Nodes are the `m+1` variant boundaries `0, ..., m`. Arcs are:
 * a **read arc** `l_r -> u_r + 1` of capacity `1` and cost `-w_r`, for each `r`.
 
 Push `c` units from node `0` to node `m` at minimum cost. Reads whose arc
-carries a unit are selected.
+carries a unit are selected. This is the network of Lemma 4 of Carlisle and
+Lloyd 1995, *On the k-coloring of intervals*, with variants in place of interval
+endpoints; their Theorem 3 gives the `O(c S(n))` bound.
 
 **The cut argument.** The arcs crossing the cut between nodes `j` and `j+1` are
 the slack arc and exactly the read arcs with `l_r <= j <= u_r`, which is to say
