@@ -180,9 +180,24 @@ decomposition theorem (status `recalled`), and consecutive ones under some
 permutation by PQ-trees (Booth and Lueker 1976, status `recalled`). Neither is
 implemented and no deliverable needs either.
 
-**Measurable now.** By section 3 the span convention leaves
-`OPT_called(c) - OPT_span(c)` of weight on the table. It is computable by 0-1
-program at benchmark scale and has not been measured.
+**Measured on 26 September 2026.** By section 3 the span convention leaves
+`OPT_called(c) - OPT_span(c)` of weight on the table.
+`benchmarks/benchmark_convention_cost.py`, 60 variants, depth 20, span 6,
+error 0.05, 20 replicates per cell, called optimum by 0-1 program under CBC:
+
+| gap rate | hole share | cap 3 | cap 5 | cap 8 | span coverage of the called optimum at cap 8, mean and max |
+|---:|---:|---:|---:|---:|---|
+| 0.10 | 0.066 | 0.983 | 0.974 | 0.963 | 10.1, 11 |
+| 0.20 | 0.125 | 0.960 | 0.948 | 0.934 | 11.0, 12 |
+| 0.30 | 0.194 | 0.924 | 0.910 | 0.893 | 12.2, 14 |
+
+The columns are `OPT_span / OPT_called`; worst replicates are 0.944, 0.916 and
+0.866 at cap 8. The span convention gives up 2 to 11 per cent of the weight as
+the share of holes rises to a fifth. The called optimum does not come free: it
+puts up to 14 spanning reads over one variant at cap 8, and the dynamic program
+pays for span coverage, so phasing it exactly costs the state count of cap 14.
+The weight the span convention gives up is weight the solver could not afford
+at the same cap.
 
 ## 7. The rule this leaves
 
