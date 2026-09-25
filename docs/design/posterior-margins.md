@@ -7,8 +7,9 @@ phase relation reversed, minus the optimum. It compares the best solution with
 the single best alternative. When reads are noisy there are many near-optimal
 alternatives, and the margin sees one of them. `benchmark_objective_truth.py`
 measured its informativeness falling from 0.977 to 0.613 as the error rate
-rose, and `benchmark_heterozygosity.py` measured it below 0.5 at low density
-and error 0.20. The sum-product version counts every solution. ProbHap
+rose, and `benchmark_heterozygosity.py` measured it at 0.72 at low density
+and error 0.20 (a first measurement of 0.423 was a scoring error, corrected on
+26 September). The sum-product version counts every solution. ProbHap
 (Kuleshov 2014, section 4.4) computes it as a transition probability; this is
 the same quantity on this project's model, as a log-odds.
 
