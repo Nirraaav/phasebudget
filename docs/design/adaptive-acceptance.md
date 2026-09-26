@@ -45,8 +45,11 @@ the two rules are evaluated the same way.
 
 ## Limits
 
-The windows are fixed, not chosen by the data, and `W` is a parameter;
-`W = 50` is the default and a sensitivity check belongs to milestone 4. The
+The windows are fixed, not chosen by the data, and `W` is a parameter. It
+was 50 until 26 September. The milestone-4 sweep found an interior optimum
+near 25 on the tuning seeds, and a held-out run on fresh instances (seed base
+20000) confirmed it in three of four cells and tied in the fourth, so the
+default is now 25. Both runs are in `WORKLOG.md`. The
 stitched haplotype is not the wMEC optimum of any read set; it is a
 composition of optima scored against all the reads, which is the same
 yardstick the global rule uses.
