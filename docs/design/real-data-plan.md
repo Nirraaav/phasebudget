@@ -15,7 +15,44 @@ Any change made after the first read is processed is appended here with its
 date and reason. The analysis as registered is still run and reported next to
 the amended one.
 
-- None yet.
+- **1, 26 September 2026, the read set.** Chosen by the registered rule
+  before any read was processed. GIAB's `giab_data_indexes` lists three
+  GRCh38 HiFi alignments of HG002. Their depths are not in the index, so they
+  were estimated on chromosome 20 from each BAM's remote index and a sample
+  of 2,000 alignments (mapping quality 20 or more, primary, from 30 to 40 Mb):
+  mapped records times mean aligned length over the chromosome length. The
+  record count includes secondary and supplementary records, so the
+  estimates are upper bounds.
+
+  | data set | chr20 records | mean aligned length | depth |
+  |---|---:|---:|---:|
+  | PacBio Sequel II CCS 11 kb | 202,617 | 10,992 | 34.6 |
+  | PacBio CCS 15 kb + 20 kb, chemistry 2 | 268,343 | 13,764 | 57.3 |
+  | PacBio Sequel CCS 15 kb | 161,710 | 12,895 | 32.4 |
+
+  The rule selects the 11 kb Sequel II set, which its README describes as
+  about 32-fold: `https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/PacBio_SequelII_CCS_11kb/HG002_GRCh38/HG002_GRCh38.haplotag.10x.bam`,
+  69,133,873,504 bytes, last modified 30 August 2019, MD5
+  `80d4a45c9272e352981c2899267e63c5` by the `.md5` file beside it. The
+  `giab_data_indexes` row for this file gives `0719678b2c25a9bf9bfc7987b2ca6193`,
+  which is the MD5 it also gives for the hs37d5 BAM, so the index row is
+  wrong. The index file (`.bai`, MD5 `296f199e7e9721635d6f5085c94afa57`)
+  matches. Only chromosome 20 was downloaded, through the index, so the whole
+  file's MD5 could not be checked. The reads were aligned with pbmm2 to
+  GRCh38_no_alt_analysis and carry WhatsHap `HP` tags from a 10x phasing,
+  which nothing here reads. The reference is UCSC's hg38 `chr20.fa`, whose
+  chromosome 20 has the BAM header's length, 64,444,167.
+
+- **2, 26 September 2026, a second merge threshold, added as a secondary
+  pipeline.** After registration, the milestone-4 sensitivity sweep
+  (`WORKLOG.md`) found HapCHAT's merge threshold of 10^6 too conservative on
+  simulation: 10^3 lowered switch error and lengthened blocks on the tuning
+  seeds, on held-out seeds and under unreported errors. `merge_optimal` and
+  `merge_loop` stay as registered, with 10^6, and H3 is decided on them.
+  `merge_optimal_1e3` and `merge_loop_1e3`, identical except for threshold
+  10^3, are added and reported beside them, labelled as added after
+  registration. This amendment was written before any fragment was
+  extracted.
 
 ## Data
 
