@@ -87,9 +87,14 @@ alternate alleles on the maternal haplotype, because HG004 is heterozygous
 there and HG003 has no call inside its BED, which the rule reads as
 homozygous reference. All 74 phasings of the HG002 run, from every pipeline
 and both external tools, put them on the paternal haplotype, and so does
-the hifiasm phase transfer. The mother's calls show a dense cluster of SNVs
-with low allele depths around the two sites, so the likely cause is a false
-negative in the father's calls, which is the assumption this truth rests on.
+the hifiasm phase transfer. The father's own reads confirm the cause. In GIAB's HG003 PacBio HiFi
+alignment (`HG003.SequelII.merged_15kb_20kb.pbmm2.GRCh38.haplotag.10x.bam`),
+reads of mapping quality 20 or more show 41 T and 42 C at both positions,
+so HG003 is heterozygous there, and his v4.2.1 benchmark has two false
+negatives inside its own benchmark interval (chr20:12,556,741-12,558,536,
+which ends 22 and 2 bp after the sites). Both parents are then heterozygous,
+the site is ambiguous by transmission, and the truth's rule that a missing
+call inside the BED is homozygous reference is what failed.
 The two sites produce the two switch errors that nearly every phasing has.
 The registered scoring keeps them; a post-hoc scoring that sets them to
 unphased (`score_hg002.py --exclude 10793-10820`) is reported beside it.
