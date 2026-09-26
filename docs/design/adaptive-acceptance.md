@@ -53,3 +53,27 @@ default is now 25. Both runs are in `WORKLOG.md`. The
 stitched haplotype is not the wMEC optimum of any read set; it is a
 composition of optima scored against all the reads, which is the same
 yardstick the global rule uses.
+
+## A failure found on HG002
+
+Stitching orients pieces only at window junctions. The haplotype of each
+round is the optimum of its own selected reads, and wherever those reads
+leave a boundary unspanned, the round's relation across it is arbitrary.
+When such a break lies inside a window, the junction test cannot flip there;
+the reads that cross the next junction also cross the break, and the cheaper
+orientation for them can be to flip at the junction. The full-matrix cost
+falls, the relation at the break stays wrong, and a new wrong relation
+appears at the junction, inside a block of the reads the result reports.
+
+On HG002 chromosome 20 at cap 3 (`WORKLOG.md`, M5 weeks 19 to 21) every one
+of the loop's 15 extra switch errors sat on a junction, and the break was
+found within the two windows before each of the four examined. Every window
+had taken the same round, so the stitched haplotype differed from that round
+only by junction flips. Simulation did not show this because the loop's
+gains there were larger than the damage, and at caps of 5 and above the
+selected reads rarely leave breaks.
+
+The repair, orienting at every unspanned boundary of the chosen rounds as
+well as at junctions, is a new rule. It has to be stated, checked against
+an oracle and measured on simulation before it is used on real data, and it
+does not change the registered HG002 result.

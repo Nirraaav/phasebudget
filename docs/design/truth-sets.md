@@ -79,3 +79,17 @@ each BED through `awk '$1=="chr20"'`. The chromosome-20 record counts were
 HG004; the BEDs have 10,192, 11,601 and 11,438 intervals. `data/` is not
 tracked, so these two paragraphs are the record of what the numbers in
 `WORKLOG.md` were computed from.
+
+## An error in the transmission truth, found on HG002 reads
+
+At chr20:12,558,514 and 12,558,534 the transmission truth puts the child's
+alternate alleles on the maternal haplotype, because HG004 is heterozygous
+there and HG003 has no call inside its BED, which the rule reads as
+homozygous reference. All 74 phasings of the HG002 run, from every pipeline
+and both external tools, put them on the paternal haplotype, and so does
+the hifiasm phase transfer. The mother's calls show a dense cluster of SNVs
+with low allele depths around the two sites, so the likely cause is a false
+negative in the father's calls, which is the assumption this truth rests on.
+The two sites produce the two switch errors that nearly every phasing has.
+The registered scoring keeps them; a post-hoc scoring that sets them to
+unphased (`score_hg002.py --exclude 10793-10820`) is reported beside it.
