@@ -54,6 +54,29 @@ the amended one.
   registration. This amendment was written before any fragment was
   extracted.
 
+- **3, 26 September 2026, two corrections found while extracting fragments,
+  before any pipeline was run.** First, the count of variants. The Variants
+  paragraph says 46,344 sites inside the BED; 46,344 is the number of
+  biallelic heterozygous SNVs in the whole chromosome-20 VCF, which is what
+  `build_trio_truth.py` counted. Inside the BED, as the rule says, there are
+  45,053, and those are the variants. Truth counts are recomputed on them
+  when scoring. Second, the weight units. The Fragments paragraph says the
+  WhatsHap qualities are used unscaled. WhatsHap's qualities are phred
+  values, and with its default realignment every allele gets 30 (`realign`
+  in `whatshap/variants.py` sets `base_qual_score = 30`); the library's
+  weights are natural log-odds, the scale the posterior and the loop's rule
+  `P(wrong) > 0.05` read. Read unscaled, 30 would state an error probability
+  near `10^-13`, the loop would find no fragile boundary, and H5 would be
+  decided by the units. The weights are therefore converted,
+  `ln((1-e)/e)` with `e = 10^(-q/10)` (`extract_fragments.phred_to_log_odds`),
+  which gives 6.91 for every allele. The minimum-cost pipelines choose the
+  same reads and haplotypes either way, since every weight is scaled
+  alike; the registered unscaled version is still run and reported for the
+  pipelines it can change, `loop`, `merge_loop`, `shuffled` and H5 and H6.
+  Because every weight is equal, the additive selection objective on HG002
+  counts called alleles, the regime of the simulation control with
+  `--quality-spread 0`.
+
 ## Data
 
 **Reads.** One PacBio HiFi data set of HG002 aligned to GRCh38, chosen by
