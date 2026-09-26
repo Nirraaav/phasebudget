@@ -38,6 +38,49 @@ optimality certificate for this selector. `distinct_variants_covered` and
 `component_count` report two outcomes that the procedure is designed to
 affect.
 
+## What WhatsHap 2.8 runs
+
+The procedure above is the paper's. The code WhatsHap ships,
+`whatshap/readselect.pyx` in release 2.8, departs from it, and on 1,500
+simulated instance and cap pairs the paper's procedure selected the same
+reads as WhatsHap in 178. `select_whatshap` is a line-by-line port of the
+shipped code and selected the same reads as WhatsHap in all 1,500 pairs and
+in 36 of 36 chromosome-scale pairs (2,000 variants, caps 5, 10 and 15);
+`tests/test_whatshap_port.py` holds 160 of those pairs as a fixture and
+checks them in CI. The departures:
+
+1. **The first score falls by the wrong count.** When a read is admitted to
+   a slice, every queued read that shares a newly covered variant has its
+   first score lowered by `whatshap_score_drop`: one for each of its variants
+   that the admitted read did not newly cover. The paper's `|V(r) \ V(S)|`
+   would lower it by the variants that were newly covered. The docstring of
+   `_compute_score_for_read` describes the paper's score, so the code is
+   probably not doing what its authors meant. The effect is to push down
+   queued reads that extend past the admitted read, which are the reads that
+   would cover new variants.
+2. **Scores change inside the heap.** WhatsHap's `PriorityQueue` is a binary
+   max-heap with an index; a changed score is sifted in place and ties
+   leave in heap order, which depends on insertion order and on the order of
+   earlier changes. That order in turn depends on iterating a C++
+   `unordered_set<int>` of genomic positions. The port reproduces both,
+   using libstdc++'s bucket growth measured with g++ 13.3.
+3. **Bridging checks the cap first.** In the bridging phase a read that would
+   breach the cap is removed from the undecided set before the component
+   test, so it is gone for later slices even if it bridges nothing now. The
+   paper does not say.
+4. **Gaps and coverage are counted over present positions.** Holes are
+   counted over the positions some candidate read calls, not over all
+   variants. This changes nothing when every variant is called by some read.
+
+Departure 1 is the one that matters. On 2,000-variant ONT-like instances at
+cap 3, the shipped rule left 22 to 27 phase blocks where the paper's rule,
+substituted into the port and nothing else changed, left 1 or 2.
+`benchmarks/diagnose_whatshap_score_rule.py` measures the cost in switch
+error and block length; `WORKLOG.md` has the numbers.
+
+Every benchmark in this repository now reports both selectors:
+`fischer_marschall` is the paper, `whatshap` is the shipped code.
+
 ## Mäkinen, Staneva, Tomescu, and Valenzuela 2015
 
 Mäkinen et al.'s [paper](https://arxiv.org/abs/1508.07820) solves a different
