@@ -15,6 +15,24 @@ statistics, so the two platforms can be compared directly.
 Changes after the first ONT read is processed go in an amendments section,
 dated and committed before the step they concern.
 
+## Amendments
+
+1. **28 September 2026, after the chromosome-20 smoke test and before any
+   confirmatory chromosome was downloaded.** The smoke test found two
+   problems. Neither involved a phasing being compared with a truth.
+   - *No read groups.* The BAM has no `@RG` lines, so WhatsHap's reader
+     matched no read to sample HG002: 0 reads, 0 fragments. The fragment
+     extraction and `whatshap phase` now run with read groups ignored,
+     which WhatsHap documents as "assume all reads come from the same
+     sample". HapCUT2 and LongPhase do not use read groups.
+   - *Depth.* The registered depth counts every mapped record in the index,
+     and this BAM holds many secondary alignments. On chromosome 20 that
+     gave 87.2x for a release named 60x. Slice depth is now the summed
+     aligned length of every record that is not secondary, over the
+     chromosome length, in one pass over the slice. The index-based figure
+     is still written beside it, and the subsample fractions use the new
+     depth.
+
 ## Data
 
 **Reads.** Oxford Nanopore's open-data release `giab_2023.05`: HG002,
