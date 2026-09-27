@@ -14,7 +14,32 @@ analysis is always reported, next to any amended one.
 
 ## Amendments
 
-- None yet.
+1. **27 September 2026, after the run finished and before any phasing was
+   scored.** The plan leaves some details of the scoring open. They are fixed
+   here, before `benchmarks/score_genome.py` first runs.
+   - *Pooled* means over the concatenation of the confirmatory chromosomes:
+     switch error is total switches over total pairs; block N50 and QAN50
+     are taken over the pooled list of blocks; the objective ratio is total
+     objective over total certified optimum, with the worst chromosome
+     reported beside it; runtime is summed and peak memory is the maximum.
+   - The bootstrap windows are cut per chromosome, as in `bootstrap.py`, and
+     the window lists are concatenated before resampling.
+   - A sign test is *in X's favour* when X is wrong at fewer of the
+     discordant pairs than the other pipeline. In G6, the repair *has fewer
+     switch errors* in this sense, on the common pairs.
+   - G7's premise is a sign test of `loop` against `optimal` at level 0.05/8
+     (caps 3 and 5 at four depths) in `loop`'s favour. The share kept by
+     `shuffled` is (rate of `optimal` minus rate of `shuffled`) over (rate of
+     `optimal` minus rate of `loop`), each pipeline on its own pairs, as in
+     the pilot's H4, with the window bootstrap.
+   - G3 and G6 register no refutation rule; a result that is not supported
+     is reported as such.
+   - G8 and G9 use the boundaries between index-adjacent variants that the
+     selected reads span and that the filtered truth phases on both sides.
+     The expected calibration error uses ten bins of width 0.1 on the
+     predicted probability, weighted by boundary count.
+   - `whatshap phase` and HapCUT2 enter the metric tables against every truth
+     and no test.
 
 ## Why a second run
 
