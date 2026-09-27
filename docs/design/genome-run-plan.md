@@ -40,6 +40,28 @@ analysis is always reported, next to any amended one.
      predicted probability, weighted by boundary count.
    - `whatshap phase` and HapCUT2 enter the metric tables against every truth
      and no test.
+2. **28 September 2026, after the registered analysis was scored
+   (`a49444e`) and before any phasing was compared with the truth below.**
+   A post hoc re-score against GIAB v5.0q, prompted by the literature
+   re-check (prior-art matrix, section H), not by the results.
+   - *Truth.* `HG002_GRCh38_v5.0q_smvar.vcf.gz` inside
+     `HG002_GRCh38_v5.0q_smvar.benchmark.bed`, built from the T2T-HG002
+     Q100 v1.1 assembly with dipcall. A variant of the run's set (the
+     v4.2.1 heterozygous SNVs) gets the first allele of a `0|1` or `1|0`
+     call at the same position, reference and alternate allele. Every
+     other variant is unphased: outside the v5.0q BED, absent from the
+     v5.0q VCF, or not heterozygous there. The haplotype order is the
+     assembly's and is one phase per chromosome; switch error does not
+     depend on which haplotype is first.
+   - *Analysis.* Exactly the registered one, with this truth in place of
+     the filtered transmission truth: the same tables, tests, levels and
+     decision rules. The recalibration table is not refitted. Every
+     decision under this truth is reported as post hoc, beside the
+     registered decision, which it does not replace.
+   - *Also reported.* Per chromosome, how many v4.2.1 heterozygous SNVs the
+     v5.0q BED covers, how many v5.0q calls differently, and how often the
+     v5.0q and transmission relations agree between consecutive sites both
+     phase.
 
 ## Why a second run
 
