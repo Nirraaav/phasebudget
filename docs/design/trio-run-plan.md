@@ -10,6 +10,15 @@ before writing:
 
 This is track T3's real-data step, and next step 4 of `WORKLOG.md`.
 
+## Amendments
+
+1. **28 September 2026, before any parental read was read.** The variant
+   rule also drops sites where both parents are homozygous for the same
+   allele, which a heterozygous child contradicts. The pedigree DP cannot
+   satisfy them, and the transmission truth excludes them as inconsistent.
+   On chromosome 20 there are 34 such sites among the 43,835 where both
+   parents have a genotype.
+
 ## Question
 
 WhatsHap's pedigree DP tracks every active read of every member, so its
