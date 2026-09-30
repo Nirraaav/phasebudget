@@ -27,6 +27,22 @@ this file fixes the model, its one parameter, and the rule for judging it.
    - *Both are reported.* The registered model and the amended one are both
      judged by the rule below; neither replaces the other.
 
+2. **30 September 2026, still before any ONT scoring.**
+   - *The artifact.* Amendment 1's gap-linked boundaries were mostly an
+     artifact of how the library reported blocks. A variant that no
+     selected read calls was still given an allele. It now is not
+     (`33b92bb`).
+   - *The consequence.* Its 50 per cent error rate made `g0`. With the fix,
+     such boundaries leave the phasings, so the amended model is withdrawn
+     and not computed.
+   - *What stands.* The registered model stands unchanged. It reads only
+     the selections, not the phasings, so the artifact does not touch it.
+   - *Its predictions on 9 confirmatory chromosomes*, computed before any
+     ONT scoring, are in
+     `benchmarks/results/runs/2026-09-30_ont_prediction_9chrom.txt`. The
+     pooled prediction over all 21 chromosomes follows once their fragments
+     exist.
+
 ## What is predicted
 
 O7 of the ONT plan: WhatsHap's selection minus the exact selection, in
