@@ -33,6 +33,18 @@ This is track T3's real-data step, and next step 4 of `WORKLOG.md`.
      pairs at level 0.05. Supported if significant in the exact
      selection's favour. P1 to P3 are unchanged.
 
+3. **1 October 2026, after chromosome 16 was phased and before any other
+   confirmatory chromosome was phased.**
+   - *The deviation.* The code review of 1 October found that the driver
+     gave the child an allele at every kept site, including sites that no
+     selected read covers; these were phased by genotype alone. `whatshap
+     phase` restricts the DP, the genotypes and the master block to
+     positions that reads cover (WhatsHap 2.8 `cli/phase.py`, line 711).
+   - *The fix.* The driver now does the same, as the plan's text already
+     said ("as `whatshap phase` does").
+   - *The re-run.* Chromosome 16 is re-phased from its cached parental
+     fragments, and its earlier phasing is discarded unscored.
+
 ## Question
 
 WhatsHap's pedigree DP tracks every active read of every member, so its
