@@ -43,6 +43,25 @@ this file fixes the model, its one parameter, and the rule for judging it.
      pooled prediction over all 21 chromosomes follows once their fragments
      exist.
 
+3. **30 September 2026, before any ONT scoring: baselines and a stricter
+   score.** R1 and R2 compare the model with nothing. Three baselines are
+   added, each defined here and computed before the ONT scoring:
+   - **B0, transfer.** The corrected HiFi observed difference (v5.0q, after
+     genome-run amendment 3) at the same cap. Depths are matched by nominal
+     depth: ONT full to HiFi full, ONT 30 to HiFi full (about 33-fold), ONT
+     20 to HiFi 20, ONT 10 to HiFi 10.
+   - **B1, scaled transfer.** B0 times `q_ONT / q_HiFi = 0.010009 / 0.000260
+     = 38.5`.
+   - **B2, null.** 0 in every cell.
+
+   The score is computed over the 16 cells (4 caps, 4 depths):
+   - the mean absolute error against the observed difference;
+   - sign agreement, over the cells whose observed interval excludes 0.
+
+   **R3.** The model beats the baselines if its mean absolute error is below
+   all three, and its sign agreement is at least theirs. R1, R2 and R3 are
+   all reported, together with every cell of every predictor.
+
 ## What is predicted
 
 O7 of the ONT plan: WhatsHap's selection minus the exact selection, in

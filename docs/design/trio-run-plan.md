@@ -18,6 +18,20 @@ This is track T3's real-data step, and next step 4 of `WORKLOG.md`.
    satisfy them, and the transmission truth excludes them as inconsistent.
    On chromosome 20 there are 34 such sites among the 43,835 where both
    parents have a genotype.
+2. **30 September 2026, after the chromosome-20 smoke test started and
+   before any parental read of a confirmatory chromosome was read.**
+   - *Why.* In pedigree mode WhatsHap 2.8 splits its cap across members:
+     `max(1, max_coverage // len(family))`, 5 per member at the default 15
+     (`whatshap/cli/phase.py`, line 498). The registered `thirds` arm uses
+     exact selection per member, so the deployed configuration was
+     missing.
+   - *The new arm.* `whatshap_thirds` selects each member's reads with
+     WhatsHap's own selector at `C // 3`, and is phased like every other
+     arm. It runs at totals 15 and 9.
+   - **P4.** `thirds` at 15 (exact selection, 5 per member) against
+     `whatshap_thirds` at 15, by the exact sign test on the child's common
+     pairs at level 0.05. Supported if significant in the exact
+     selection's favour. P1 to P3 are unchanged.
 
 ## Question
 
