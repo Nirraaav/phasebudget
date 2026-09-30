@@ -5,6 +5,28 @@ Written on 30 September 2026, while the registered ONT run
 confirmatory chromosome had been compared with a truth. The commit that adds
 this file fixes the model, its one parameter, and the rule for judging it.
 
+## Amendments
+
+1. **30 September 2026, before any prediction was reported and before the
+   ONT run was scored.**
+   - *What prompted it.* An exploratory HiFi table
+     (`2026-09-30_spanning_informative_hifi.txt`) finished after the model
+     was registered. At cap 3 and full depth, WhatsHap's selection leaves
+     642 boundaries that no selected read calls on both sides, yet the
+     phasing joins them through reads with gaps. Those boundaries are
+     wrong at 22 per cent, and they hold 142 of its 320 scored errors. The
+     exact selection has 25 such boundaries.
+   - *The problem.* The registered model counts only boundaries with
+     `i >= 1`, so it cannot see this component.
+   - *The amended model.* It scores every boundary that both phasings join
+     in one block, read from the stored run files, not from a truth. It uses
+     `f(i)` where `i >= 1`, and a fixed rate `g0 = 0.215` where `i = 0`.
+     `g0` is the pooled HiFi rate at gap-linked boundaries at caps 3 and 5,
+     full depth: 150 wrong in 667 at cap 3, 20 in 122 at cap 5, so 170 in
+     789.
+   - *Both are reported.* The registered model and the amended one are both
+     judged by the rule below; neither replaces the other.
+
 ## What is predicted
 
 O7 of the ONT plan: WhatsHap's selection minus the exact selection, in
