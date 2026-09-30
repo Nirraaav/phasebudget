@@ -1,0 +1,69 @@
+# A registered prediction of the ONT regime map from a vote model
+
+Written on 30 September 2026, while the registered ONT run
+(`ont-run-plan.md`) was running and before any ONT phasing of a
+confirmatory chromosome had been compared with a truth. The commit that adds
+this file fixes the model, its one parameter, and the rule for judging it.
+
+## What is predicted
+
+O7 of the ONT plan: WhatsHap's selection minus the exact selection, in
+switch errors per 10,000 common pairs, at caps 3, 5, 10 and 15 and depths
+full, 30, 20 and 10, pooled over the 21 confirmatory chromosomes, against
+GIAB v5.0q.
+
+## The model
+
+At the boundary between adjacent variants `b` and `b + 1`, let `i_b` be the
+number of selected reads that call both variants. The model takes the
+boundary's phase relation to be decided by a majority vote of those reads:
+- each read calls the relation wrong independently, with probability
+  `q = 2e(1 - e)` for a per-allele error `e`;
+- a tie is broken at random.
+
+The boundary is then wrong with probability
+
+```text
+f(i) = P(Binomial(i, q) > i/2) + P(Binomial(i, q) = i/2) / 2.
+```
+
+For a pair of selections, the predicted difference is the mean of
+`f(i_whatshap) - f(i_optimal)` over the boundaries that both selections
+call, those with `i >= 1` in each, times 10,000. The selections are
+recomputed from the fragments, and the computation reads no truth.
+
+The model ignores three things, and each is a way for it to fail:
+- the DP decides relations jointly;
+- errors cluster at some sites;
+- common pairs skip variants the truth does not phase.
+
+## The one parameter
+
+`e = 0.00503`, the per-allele error of the ONT `realign` alleles on
+chromosome 20. It was measured against v5.0q, using reads assigned to the
+haplotype they agree with at most of their sites, with at least 3 such
+sites. Chromosome 20 is the ONT run's smoke test and enters no test. Only
+5 of its 44,437 sites have an allele error above 0.2, holding 0.6 per cent
+of the errors, so the independence assumption is not contradicted there.
+On HiFi the same measurement gives `e = 0.00013`, with 16 per cent of the
+errors at 3 sites.
+
+## The rule
+
+Let `P` be the predicted difference and `O` the observed one, with its 95
+per cent window-bootstrap interval, at each cap and depth.
+- **R1, level.** At caps 3 and 5, at every depth, `P` lies inside the
+  interval of `O`, or within a factor of 2 of `O`.
+- **R2, regime.** At every cap and depth, the model's call and the data's
+  call agree. The model calls "selection matters" when `P >= 0.5` per
+  10,000; the data calls it when the lower end of `O`'s interval is above 0.
+
+The model is supported if R1 and R2 both hold, and partly supported if only
+R2 holds. Every prediction is reported, with its observed value, whatever
+the outcome.
+
+## The HiFi check
+
+The same computation on the HiFi run, with `e = 0.00013`, is reported
+beside the HiFi G10 table. It is exploratory, since HiFi was seen, and it
+supports nothing.
