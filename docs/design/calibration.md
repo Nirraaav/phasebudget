@@ -60,3 +60,20 @@ Fit on chromosome 20 of the ONT run, which enters no test. Test on the 21
 confirmatory chromosomes at full depth, and report the other depths beside
 them. The correction is supported if it is calibrated at full depth by the
 rule above. The uncorrected posterior is reported beside it.
+
+## Fitted values, frozen on 30 September 2026
+
+- **HiFi** (odd chromosomes, full depth; exploratory): `T = 0.7464`,
+  `eps = 4.255e-06`. On the even chromosomes the corrected ratio is 0.71
+  [0.40, 1.06], against 2.09 [1.21, 3.29] uncorrected, so it passes the rule
+  at full depth. The log bins show where the rule is lenient:
+  - 8 of the 31 errors sit where the posterior gives below 1e-7;
+  - the bin 1e-3 to 1e-2 is over-predicted, 30.4 against 12.
+  At 10-fold the uncorrected posterior is already calibrated (1.06), and the
+  full-depth correction over-predicts (0.58). Output:
+  `benchmarks/results/runs/2026-09-30_calibration_hifi.txt`.
+- **ONT** (chromosome 20, full depth): `T = 0.7264`, `eps = 6.9e-287`,
+  effectively zero. The fit rests on 5 wrong calls in 44,254 boundaries. The
+  registered test uses these values unchanged:
+  `PHASEBUDGET_PLATFORM=ont ... calibrate_posterior.py --T 0.7264 --eps 0
+  --test <21 chromosomes> --depths full 30 20 10`.
