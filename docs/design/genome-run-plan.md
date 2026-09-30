@@ -63,6 +63,24 @@ analysis is always reported, next to any amended one.
      v5.0q and transmission relations agree between consecutive sites both
      phase.
 
+3. **30 September 2026: a correction, and a re-run of every library
+   pipeline.**
+   - *The artifact.* The library reported an allele for every variant a
+     selected read's span crosses, even when no selected read calls it.
+     Such alleles are arbitrary. Against v5.0q they are wrong at 50 per
+     cent: 140 of 278 boundaries under WhatsHap's selection at cap 3 and
+     full depth, and 8 of 18 under the exact one.
+   - *The fix.* `FragmentMatrix.blocks()` now leaves such variants unphased
+     (`33b92bb`). Coverage, which the cap counts, is unchanged, and so is
+     every selection.
+   - *What was affected.* Every library pipeline's reported phasing, and so
+     every switch-error, pair and N50 figure in the registered scoring and
+     in the v5.0q re-score. The objective ratios of G1 are not affected. Nor
+     are the external tools, which never phase an uncalled variant.
+   - *The re-run.* Every `lib` and `bq` job is re-run with the fix, and the
+     registered analysis and amendment 2 are scored again. The scores from
+     before the fix stay in the repository, labelled as affected.
+
 ## Why a second run
 
 The chromosome-20 run could not decide its accuracy hypotheses. The

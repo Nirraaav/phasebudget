@@ -33,6 +33,12 @@ dated and committed before the step they concern.
      is still written beside it, and the subsample fractions use the new
      depth.
 
+2. **30 September 2026, before any confirmatory chromosome was scored.**
+   Genome-run amendment 3 applies here too: variants no selected read calls
+   are left unphased (`33b92bb`). Every library job that finished before
+   the fix is re-run. The external tools and the fragment extractions are
+   not affected.
+
 ## Data
 
 **Reads.** Oxford Nanopore's open-data release `giab_2023.05`: HG002,
