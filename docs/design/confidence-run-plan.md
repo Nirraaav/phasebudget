@@ -112,4 +112,28 @@ values of `beta`.
 
 ## Amendments
 
-None yet.
+1. **2 October 2026, about 21:30 IST, before any test output was scored or
+   compared with a truth.**
+   - *Defect.* The first run's subsampling was nested: the 20- and 10-fold
+     slices were drawn from the 30-fold slice with the same seed (0) as the
+     30-fold draw. Samtools keeps a read when a hash of its name and the
+     seed falls below the fraction. So the 2/3 draw kept every read, and the
+     1/3 draw kept 68 per cent of them. On HG001 chromosome 21, the only
+     chromosome finished, the slices measured 37.4, 37.4 and 25.5 (mean
+     aligned depth over the chromosome).
+   - *Second defect.* The 30-fold slice was 37.4, not 30, because a single
+     middle 5 Mb window misestimates the chromosome's depth.
+   - *Seen.* Only `depth.json`. No phasing was scored, and no truth was
+     read.
+   - *Change:*
+     - depth is the median, over 1 Mb windows with any aligned base, of
+       non-secondary aligned depth;
+     - the remote estimate uses ten 500 kb windows spaced evenly over the
+       chromosome;
+     - the 30-fold fraction is 30 over that estimate;
+     - the 20- and 10-fold slices are drawn from the 30-fold slice with
+       fractions 20 and 10 over its measured depth, using seeds 1 and 2,
+       which are independent of the first draw;
+     - realized depths of every slice are reported.
+   - *Discarded.* The chromosome 21 and 22 outputs of HG001 are deleted and
+     redone.
