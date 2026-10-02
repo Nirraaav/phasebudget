@@ -137,3 +137,18 @@ values of `beta`.
      - realized depths of every slice are reported.
    - *Discarded.* The chromosome 21 and 22 outputs of HG001 are deleted and
      redone.
+   - *Addendum, same evening, still before any scoring.* A test of the
+     changed steps on chromosome 21 found two things:
+     - the remote draw with seed 0 keeps more reads than its fraction. At
+       0.4986 it kept 425 of 666 read names in one window, and the slice
+       measured 39.9. Samtools' seeded hash is not uniform over these ONT
+       read names at seed 0;
+     - local draws with seeds 1 and 2 met their targets (19.9 and 10.1).
+
+     The 30-fold slice is therefore drawn in two stages:
+     - from the remote BAM at fraction `min(1, 36 / estimate)`, seed 0;
+     - then, when its measured depth exceeds 30, locally to 30 over that
+       depth with seed 3.
+
+     The 20- and 10-fold slices follow from it, as above. Only `depth.json`
+     was read.
