@@ -1,0 +1,115 @@
+# Pre-registered test of error-controlled phasing on new data
+
+Written on 2 October 2026, before any HG001 or HG002 hac read was
+downloaded. The commit that adds this file fixes that, and its GitHub push
+time is the third-party record.
+
+Material seen before writing:
+- the follow-up plan (`docs/followup/error-controlled-phasing.md`) and its
+  literature gate;
+- the development gates G-A to G-D, the bin-dependence checks and the
+  100 kb checks on HG002 ONT sup, HG002 HiFi and ONT chromosome 20
+  (WORKLOG, 2 October);
+- every PhaseBudget result.
+
+No HG001 data, and no HG002 hac read, has been used.
+
+## What is tested
+
+A phaser's relation between two consecutive phased SNVs is *trusted* when
+its score is at or above a threshold. The threshold is chosen on
+calibration data so that the probability that a genome unit holds a wrong
+trusted relation is at most `beta`. The test asks two things:
+1. whether that bound holds on a different genome and a different
+   basecaller, which is validity;
+2. whether it is reached while keeping most relations and removing most
+   errors, which is usefulness.
+
+## Frozen design
+
+- **Score.** `phasebudget.confidence.score` at commit `6cb6a74`: the Wilson
+  lower bound (z = 2) on the share of reads calling both SNVs that agree
+  with the called relation, with ties broken by the number of such reads.
+  Reads are extracted as `whatshap phase` extracts them: realignment, MAPQ
+  20, no supplementary alignments, read groups ignored.
+- **Unit.** A 100 kb bin, `(chromosome, floor(pos1 of the pair's first
+  SNV / 100,000))`.
+- **Loss.** A unit is wrong at a threshold when at least one of its trusted
+  pairs is wrong against the truth.
+- **Grid.** `phasebudget.confidence.coverage_grid` on the calibration
+  scores, from half the pairs trusted to all of them in steps of 0.25 per
+  cent, ordered strict to loose.
+- **Procedure.** `phasebudget.confidence.learn_then_test`, with exact
+  binomial p-values, at `delta = 0.05`.
+- **Targets.** `beta` in {3e-4, 1e-3, 3e-3}.
+- **Calibration.** HG002 ONT R10.4.1 sup 60x, the 21 confirmatory autosomes
+  of the ONT run, truth GIAB v5.0q (genome-run amendment 2). It uses the
+  run's stored `realign` fragments and its `whatshap phase` and LongPhase
+  outputs, at the same depth and with the same phaser as the test cell. If
+  no calibration threshold is certified, the cell is reported as "none
+  certified" and counts as neither a violation nor a success.
+
+## Test data
+
+| dataset | reads | variants | truth |
+|---|---|---|---|
+| HG001 ONT | `ont-open-data` `giab_2023.05/analysis/variant_calling/hg001_sup_60x/hg001.haplotagged.bam` | biallelic het SNVs of Platinum Genomes 2017-1.0 NA12878 (GRCh38) inside its `ConfidentRegions.bed.gz` | the same calls' phased genotypes, pedigree-phased; files checked by `scripts/data_platinum.md5` |
+| HG002 ONT hac | `.../hg002_hac_60x/hg002.haplotagged.bam` | the ONT run's `hetsnv.vcf.gz` (GIAB v4.2.1 het SNVs in its BED) | GIAB v5.0q |
+
+- **Chromosomes.** The 21 confirmatory autosomes. Chromosome 20 enters no
+  test.
+- **Depths.** 30, 20 and 10.
+  - The 30-fold slice is drawn from the remote BAM with `samtools view
+    --subsample`, seed 0. Its fraction is 30 over the depth estimated from
+    non-secondary aligned bases in the middle 5 Mb of the chromosome.
+  - The 20- and 10-fold slices are drawn from the 30-fold slice with
+    fractions 2/3 and 1/3, seed 0.
+  - Realized depths are measured on each slice and reported.
+- **Phasers.** `whatshap phase` 2.8 (`--reference`, `--ignore-read-groups`,
+  default `--internal-downsampling 15`) and LongPhase 2.0.2 (`--ont`,
+  `-t 1`), the versions of the calibration runs.
+
+## Hypotheses
+
+There are 36 cells: two datasets, three depths, two phasers and three
+values of `beta`.
+
+- **E1, validity (primary).** In each cell, `n` test units hold a trusted
+  pair and `k` hold a wrong one. A cell violates the bound when the exact
+  binomial `P(X >= k | n, beta)` is below 0.05/36.
+  - *Supported* if no cell violates.
+  - The realized rate `k / n` and the number of cells with `k / n > beta`
+    are reported for every cell.
+- **E2, usefulness (primary).** Eight cells: `beta = 1e-3`, depths 20 and
+  10, both phasers, both datasets. A cell succeeds when both hold:
+  - at least 90 per cent of test pairs are trusted;
+  - wrong trusted pairs are at most half the wrong pairs over all pairs.
+
+  *Supported* if all 8 cells succeed, and *partly supported* if 6 or 7 do.
+- **E3 (descriptive).** Risk-coverage curves for each phaser on each test
+  genome: the pair error rate when 95, 98, 99 and 100 per cent of pairs are
+  trusted, ranked by the score. The two phasers are compared at matched
+  coverage.
+- **E4 (descriptive).** The base unit rates, with every pair trusted, and
+  the share of wrong pairs in GIAB v3.6 difficult-region strata among the
+  pairs left untrusted.
+
+## Software and safety
+
+- `benchmarks/confidence_run.py` runs the data steps, one chromosome at a
+  time:
+  - slices and subsamples;
+  - extracts fragments at each depth;
+  - runs both phasers;
+  - deletes the BAMs.
+
+  A download starts only with at least 10 GB more free disk than the
+  estimated 30-fold slice.
+- `benchmarks/confidence_score.py` reads only stored fragments, phaser
+  VCFs and truths. It calibrates on HG002 ONT sup and decides E1 and E2.
+- Every deviation from this plan is a dated amendment below, stating
+  whether results were seen.
+
+## Amendments
+
+None yet.
