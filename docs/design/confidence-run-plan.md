@@ -153,7 +153,7 @@ values of `beta`.
      The 20- and 10-fold slices follow from it, as above. Only `depth.json`
      was read.
 
-2. **3 October 2026, about 07:20 IST, before any test output was scored or
+2. **3 October 2026, 06:57 IST (the commit adding this amendment), before any test output was scored or
    compared with a truth. HG001 had 20 chromosomes finished, and HG002 hac
    had not started.**
    - *What prompted it.* A development comparison
