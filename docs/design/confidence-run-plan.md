@@ -152,3 +152,37 @@ values of `beta`.
 
      The 20- and 10-fold slices follow from it, as above. Only `depth.json`
      was read.
+
+2. **3 October 2026, about 07:20 IST, before any test output was scored or
+   compared with a truth. HG001 had 20 chromosomes finished, and HG002 hac
+   had not started.**
+   - *What prompted it.* A development comparison
+     (`benchmarks/compare_hapcut2_quality.py`,
+     `2026-10-03_hapcut2_quality_ont.txt`) ranked HapCUT2's own phasings of
+     HG002 ONT sup two ways: by its per-variant quality (blocks column 11,
+     the VCF's PQ) and by the frozen score. At 99 per cent of pairs trusted,
+     the wrong pairs left were:
+
+     | depth | frozen score | HapCUT2 quality |
+     |---|---|---|
+     | 30 | 1 | 134 |
+     | 20 | 2 | 128 |
+     | 10 | 24 | 169 |
+
+     The AUCs were 1.000, 1.000 and 0.997 against 0.839, 0.864 and 0.925.
+     Those data were seen.
+   - *Addition, E5 (secondary).* On HG002 ONT hac only, at depths 30, 20
+     and 10, the runner also phases with HapCUT2. It uses the calibration
+     runs' commands: `extractHAIRS --ont 1 --ref` and then `HAPCUT2` with
+     defaults, and pruned variants count as unphased. HapCUT2's pairs are
+     ranked by the frozen score and, separately, by the smaller of the two
+     variants' HapCUT2 qualities.
+     - *Supported* if the frozen score leaves fewer wrong pairs than
+       HapCUT2's quality at 99 per cent trusted, at all three depths.
+     - The 99.5 per cent results are reported beside them.
+     - Learn then Test on HapCUT2's phasings, calibrated on HG002 ONT sup
+       HapCUT2, is reported descriptively.
+   - *Not added for HG001.* Its reads were deleted after phasing, and
+     fetching them again only for this baseline is outside the plan.
+   - *Unchanged.* E1 to E4.
+
