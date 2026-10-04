@@ -81,4 +81,6 @@ with every parameter in its header. Deviations are dated amendments below.
 
 ## Amendments
 
-None.
+None. After the registered output was read, an exploratory breakdown
+(`adjudicate_truth.py --breakdown`) was added; it changes no registered
+number.
