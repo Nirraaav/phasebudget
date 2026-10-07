@@ -45,3 +45,14 @@ Labels by `phasebudget.truth.phase_by_transmission`, then calibration as in
 Y1 step 2, with the Pedigree truth as the reference loss. How the labels
 enter X6 (as a second calibration of the Pedigree arm, scored on the six test
 relatives) is fixed by X6's registration, not here.
+
+## Amendment 1 (7 October, before the run, after a 1 Mb test)
+
+The local `samtools` 1.21 has no libcurl and cannot read https, and pysam's
+`mpileup` wrapper exits silently on a remote file. Counts are therefore
+taken with `pysam.AlignmentFile.count_coverage` in 1 Mb windows, with the same
+filters (mapping quality at least 20; no unmapped, secondary, QC-failed or
+duplicate reads; any base quality). The genotype rule is unchanged. A test
+on NA12891 `chr22:20,000,001-21,000,000` (1,129 sites, 33 s) read reads
+before this amendment; it showed only the genotype mix (323 `0/0`, 621
+`0/1`, 167 `1/1`, 18 no calls) and was deleted, to be redone by the run.
