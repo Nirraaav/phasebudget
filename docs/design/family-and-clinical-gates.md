@@ -150,3 +150,25 @@ with calibration rows restricted to chromosomes 2, 4, ..., 22, comparing
 `labels-called` at the chosen `g` against `truth` on the same rows. Tests as
 in step 2. Y1 continues if (a) and (b) of step 2 both hold, with (b) required
 in both modes, as the step 2 script did.
+
+## Y2, step 3: genes with a duplicated pseudogene copy (stated 7 October, before running)
+
+**List.** A protein-coding gene `X` of GENCODE v50 basic is *duplicated* when
+the same annotation has a `gene` record of type `unprocessed_pseudogene` or
+`transcribed_unprocessed_pseudogene` named `X` followed by `P` and digits
+(HGNC's convention for pseudogenes, e.g. `STRCP1`). Processed pseudogenes
+are excluded: they lack introns, and reads spanning an intron place
+unambiguously. The list depends only on the annotation.
+
+**Not blind.** The genes with the lowest trusted share were printed in step 1
+before this list was chosen, and the step 2 result was known. The choice of
+an annotation-based list was informed by both. So this step is descriptive;
+the test belongs in X6's registration, on genomes not yet seen.
+
+**Measure.** As step 2, with `duplicated` in place of CMRG: medians,
+Mann-Whitney U (one-sided), the share below 0.5, Fisher (one-sided), per
+dataset and phaser, `beta = 1e-3`, 30x.
+
+The preferred external list is Mandelker et al. 2016 (*Genet Med*
+18:1282-1289, 193 genes, `recalled` until read); its supplement was not
+obtained.
