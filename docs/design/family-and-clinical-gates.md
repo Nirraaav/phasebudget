@@ -104,3 +104,25 @@ pairs.
 **Rule.** Y1 continues if, with `labels-called`, (a) no test cell violates
 that does not also violate with `truth`, and (b) on HG002 hac at `beta =
 1e-3` and 30x the trusted share is within 0.01 of `truth`'s for both phasers.
+
+## Y2, step 2: does withholding fall on independently known difficult genes? (stated 7 October, before running)
+
+**Why a second step.** Step 1 printed the 20 clinical genes with the lowest
+trusted share before any list of difficult genes was chosen, so any list
+picked after that is not blind. The list used here is external and fixed:
+GIAB's challenging medically relevant genes (CMRG v1.00,
+`GRCh38_CMRG_benchmark_gene_coordinates.bed`, 273 genes, md5
+`ab47ef868d48846c573b02932906d4d1`), matched by symbol.
+
+**Hypothesis.** Among the clinical genes of step 1 with at least 100
+relations, at `beta = 1e-3`, 30x, HG002 hac, per-stratum thresholds:
+- the median trusted share of CMRG genes is below that of the other genes
+  (one-sided Mann-Whitney U, level 0.05), for each phaser;
+- CMRG genes are over-represented among genes with trusted share below 0.5
+  (one-sided Fisher exact test, level 0.05), for each phaser.
+
+**Limits stated now.** The per-stratum thresholds certify nothing in
+segmental duplications, and many CMRG genes were chosen for overlapping
+them, so part of any association is mechanical. The data were seen at gene
+level in step 1. This step is exploratory; the confirmatory version belongs
+in the registration of X6, on the test genomes.
