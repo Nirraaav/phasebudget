@@ -126,3 +126,27 @@ segmental duplications, and many CMRG genes were chosen for overlapping
 them, so part of any association is mechanical. The data were seen at gene
 level in step 1. This step is exploratory; the confirmatory version belongs
 in the registration of X6, on the test genomes.
+
+## Y1, step 3: a genotype-quality filter on the labels (stated 7 October, before running)
+
+**Why.** Step 2 found that labels from called genotypes hide no phaser errors
+but invent 17 to 25 per cell, which blocks `beta = 3e-4` and costs
+usefulness per stratum. Low genotype quality is the obvious source: about 1.5
+million of HG003's 5.3 million PASS calls have GQ below 20.
+
+**Filter `g`.** A child site is labelled only if its call has GQ >= `g`. A
+parent call with GQ < `g` makes the site unusable for that parent (it is not
+treated as homozygous reference, as an absent call is).
+
+**Choosing `g` on the odd chromosomes only.** For `g` in {0, 10, 20}, count on
+chromosomes 1, 3, ..., 21 the labelled sites and the disagreements with
+v5.0q among consecutive labelled sites (step 1's measure, with called
+labels). Choose the `g` with the fewest disagreements among those that keep
+at least 80 per cent of the labelled sites of `g = 0`; ties go to the
+smaller `g`.
+
+**Evaluating on the even chromosomes only.** Step 2's procedure and rule,
+with calibration rows restricted to chromosomes 2, 4, ..., 22, comparing
+`labels-called` at the chosen `g` against `truth` on the same rows. Tests as
+in step 2. Y1 continues if (a) and (b) of step 2 both hold, with (b) required
+in both modes, as the step 2 script did.
