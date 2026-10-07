@@ -67,3 +67,40 @@ share among genes with at least 100 relations.
 the relations in listed genes are trusted and the wrong trusted rate is at
 most the mean bound. Otherwise the certified relation does not reach enough
 of the clinical population to carry a paper.
+
+## Y1, step 2: calibrating on labels (stated 7 October, before running)
+
+**Correction to step 1's framing.** Step 1's rule counted label errors per
+relation. That is not what decides whether labels can calibrate. A label
+error on a relation the phaser got right makes the relation look wrong, which
+only makes the threshold stricter. Only a label error that hides a real
+phaser error (label and phaser wrong together) makes calibration unsafe, and
+its rate is about the label error times the phaser error. So the question is
+answered directly: calibrate on labels and compare with calibrating on the
+benchmark truth.
+
+**Labels.** Three sources for the loss of each HG002 calibration pair:
+- `truth`: v5.0q, as registered;
+- `labels-truth`: transmission from the curated genotypes of step 1;
+- `labels-called`: transmission from the Clair3 calls of the ONT
+  `giab_2023.05` `wf_human_variation` runs, `hg002_sup_all`, `hg003_sup_all`
+  and `hg004_sup_all` (`*.wf_snp.vcf.gz`), PASS records only. There is no
+  callable-region BED, so a site absent from a parent's VCF counts as
+  homozygous reference, as a lab without one would assume.
+
+The phaser's relation comes from the row's loss against v5.0q, as in track C.
+
+**Calibration.** HG002 ONT sup rows of the registered calibration, at 30, 20
+and 10x, `whatshap phase` and LongPhase, restricted to pairs whose two SNVs
+carry a label from both label sources, so the three calibrations see the
+same pairs. Pooled and per-stratum Learn then Test, `beta` in {3e-4, 1e-3,
+3e-3}, `delta` 0.05.
+
+**Tests.** Each threshold is applied to all pairs of HG002 ONT hac (v5.0q)
+and of HG001 ONT sup (Platinum Pedigree, track C's adjudicable pairs).
+Reported per cell: violations at p < 0.05, trusted share, and wrong trusted
+pairs.
+
+**Rule.** Y1 continues if, with `labels-called`, (a) no test cell violates
+that does not also violate with `truth`, and (b) on HG002 hac at `beta =
+1e-3` and 30x the trusted share is within 0.01 of `truth`'s for both phasers.
