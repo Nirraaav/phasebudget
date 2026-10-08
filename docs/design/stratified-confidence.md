@@ -72,3 +72,14 @@ the number of its strata with a certified threshold. Stating each group at
   population. Track C found that many HG001 test SNVs outside GIAB are not
   heterozygous by the Platinum Pedigree truth; a phased relation to such a
   site has no right answer, and the guarantee says nothing about it.
+
+## Development rerun with track B's HG002 calibration (stated 8 October, before running)
+
+`stratified_gate.py --cross --calibration cal_r10`: as `--cross`, but the
+calibration rows come from `cal_r10` (HG002 ONT sup, v5.0q heterozygous SNVs
+and indels inside the v5.0q BED), restricted to SNV pairs because the HG001
+test rows are SNV pairs. The question is the extension plan's: does
+calibrating on v5.0q's larger set of difficult-region SNVs change which
+strata hold on HG001? Descriptive, no rule: the same tables as the `--cross`
+run of 6 October, which used the registered calibration rows (v4.2.1 SNVs),
+are reported for comparison.
