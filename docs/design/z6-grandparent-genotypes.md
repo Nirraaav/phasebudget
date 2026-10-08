@@ -56,3 +56,29 @@ duplicate reads; any base quality). The genotype rule is unchanged. A test
 on NA12891 `chr22:20,000,001-21,000,000` (1,129 sites, 33 s) read reads
 before this amendment; it showed only the genotype mix (323 `0/0`, 621
 `0/1`, 167 `1/1`, 18 no calls) and was deleted, to be redone by the run.
+
+## Development comparison on NA12878 (stated 8 October, before running)
+
+Before X6 is registered, the labels are checked on NA12878's own data, as Y1
+step 3 checked the HG002 trio's. No test genome is read.
+
+- **Labels.** `phase_by_transmission` with NA12878's heterozygous SNVs as the
+  child (genotype only) and NA12891 and NA12892 genotyped by the rule above;
+  a parent's no call makes the site unusable for that parent.
+- **Pairs.** `ped_NA12878` consecutive SNV pairs (pairs with an indel are
+  left out: transmission labels here exist for SNVs only), at 30, 20 and 10x,
+  both phasers, whose two SNVs both carry a label.
+- **Losses.** Against the Platinum Pedigree truth (`truth`) and against the
+  labels (`labels-called`); the phaser's relation is recovered from the
+  row's loss against the truth.
+- **Calibration and test.** Calibrate on the odd chromosomes, pooled and per
+  stratum (`segdup`, `lowmap`, `tandem`, `difficult`, `easy`), `beta` in
+  {3e-4, 1e-3, 3e-3}; score on all SNV pairs of the even chromosomes against
+  the truth.
+- **Rule.** The labels pass if (a) in no cell do their thresholds violate
+  (p < 0.05) in more groups than the truth's, and (b) at `beta = 1e-3` and 30x
+  their trusted share on the test is within 0.01 of the truth's for both
+  phasers in both modes.
+- **Also reported.** Labelled sites, label disagreements with the truth
+  among consecutive labelled sites, and per cell the label errors that hide
+  a phaser error and that invent one.
