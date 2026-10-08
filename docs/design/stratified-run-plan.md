@@ -137,3 +137,9 @@ of groups that certify nothing cannot violate and are reported as abstaining.
   been seen.
 
 ## Amendments
+
+### Amendment 1 (8 October, before any test-genome read)
+
+Phasing slots: up to four instead of two, the third and fourth taken only
+while at least 6 GB of memory is available. Scheduling only; no step,
+parameter or output changes.
