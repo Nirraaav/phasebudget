@@ -82,3 +82,26 @@ step 3 checked the HG002 trio's. No test genome is read.
 - **Also reported.** Labelled sites, label disagreements with the truth
   among consecutive labelled sites, and per cell the label errors that hide
   a phaser error and that invent one.
+
+## Repair: a stricter genotype rule chosen on the odd chromosomes (stated 8 October, before running)
+
+The development comparison failed (WORKLOG, 8 October): the pileup genotypes
+hid 4 to 6 phaser errors per cell. Three rules are considered, the stored
+counts reused:
+
+| rule | min depth | 0/0 if alt share <= | 1/1 if alt share >= | 0/1 if alt share in |
+|---|---:|---:|---:|---|
+| R0 (fixed above) | 8 | 0.10 | 0.90 | [0.25, 0.75] |
+| R1 | 15 | 0.05 | 0.95 | [0.30, 0.70] |
+| R2 | 20 | 0.03 | 0.97 | [0.35, 0.65] |
+
+**Choice, odd chromosomes only.** Among rules keeping at least 80 per cent of
+R0's labelled SNVs on the odd chromosomes, the one with the fewest
+disagreements with the Pedigree truth among consecutive labelled sites there;
+ties go to the earlier rule.
+
+**Evaluation.** The development comparison above, unchanged (calibrate on
+the odd chromosomes, score on the even ones, the same (a) and (b)), with the
+chosen rule. Labels on the even chromosomes are not used. The odd
+chromosomes serve both the choice and the calibration, as training; the
+even chromosomes are the test.
