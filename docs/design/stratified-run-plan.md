@@ -143,3 +143,12 @@ of groups that certify nothing cannot violate and are reported as abstaining.
 Phasing slots: up to four instead of two, the third and fourth taken only
 while at least 6 GB of memory is available. Scheduling only; no step,
 parameter or output changes.
+
+### Amendment 2 (8 October, before any test-genome read)
+
+The phaser input keeps the GT field alone. HG005's GIAB v4.2.1 records also
+carry IGT, IPS and PS (the original callsets' genotypes and phase), which the
+first build of HG005's chromosome 21 and 22 inputs kept beside an unphased
+GT. Those two inputs were deleted before any read was drawn and are rebuilt.
+The Pedigree inputs held GT alone and are unchanged; `cal_r10`'s held GT and
+AD, which carries no phase.
