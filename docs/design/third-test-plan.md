@@ -152,4 +152,19 @@ not reach).
 
 ## Amendments
 
-None yet.
+**1. The runs move to a KCDH server (14 October 2026; no results seen).**
+The laptop runs stop whenever the laptop shuts down. On 13 October both
+were paused at 13:45 with chromosomes 21 and 22 finished and 17 to 19 partly
+done; no phasing had been compared with a truth. The runs restart from the
+beginning on `the KCDH server` (KCDH, Ubuntu 22.04, 96 cores, 1 TB memory), with
+the code at this amendment's commit, Python 3.12.3, the package set of
+`requirements-lock.txt` (checked identical with `pip freeze`; WhatsHap 2.8,
+pysam 0.24.1) and the same LongPhase 2.0.2 binary. The repository is at
+`<server checkout>`; its `data/` is on the lab's NFS share
+(`<lab NFS share>`), holding copies of the reference, the
+v5.0q files and the Platinum Pedigree truth. `tmp/t3_runs.sh` is unchanged
+and runs in `tmux`, without systemd. Scoring uses the server's outputs. The
+laptop's finished chromosomes (21 and 22 of both genomes) are kept and
+compared with the server's before scoring: hetsnv VCFs, fragments, and the
+phaser VCFs decompressed and without `##` header lines, which hold paths and
+dates. Any difference is reported with the scores.
