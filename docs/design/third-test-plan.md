@@ -178,3 +178,10 @@ of 4, a slot past the second only while 64 GB of memory is available.
 changes an output: each draw has a fixed seed and does not depend on
 which process makes it, and both phasers run single-threaded. The run is
 stopped and restarted from its step markers; a step cut off is redone.
+
+**3. Ten chromosomes at once (14 October 2026; no results seen).** One
+remote draw ran at 1.6 to 1.9 MB/s beside the run's 12 others, which
+together read 24 to 26 MB/s, so the limit is per draw; at the author's
+request `--workers 10` per genome replaces 6; the 8 phasing slots
+and the 64 GB rule stay. The reasons of amendment 2 for why outputs do not
+change apply unchanged. The run is stopped and restarted from its markers.
