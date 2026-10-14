@@ -168,3 +168,13 @@ laptop's finished chromosomes (21 and 22 of both genomes) are kept and
 compared with the server's before scoring: hetsnv VCFs, fragments, and the
 phaser VCFs decompressed and without `##` header lines, which hold paths and
 dates. Any difference is reported with the scores.
+
+**2. More chromosomes at once (14 October 2026; no results seen).** At the
+author's request the server runs use more of the machine: `--workers 6`
+per genome instead of 3, and at most 8 chromosomes phasing at once instead
+of 4, a slot past the second only while 64 GB of memory is available.
+`confidence_run.py` reads the last two from `PHASEBUDGET_PHASE_SLOTS` and
+`PHASEBUDGET_SLOT_FREE_GB`, with its old values as defaults. Neither setting
+changes an output: each draw has a fixed seed and does not depend on
+which process makes it, and both phasers run single-threaded. The run is
+stopped and restarted from its step markers; a step cut off is redone.
