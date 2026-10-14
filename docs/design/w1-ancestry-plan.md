@@ -172,3 +172,65 @@ Cost, estimated now: the 45 BAMs hold 4.67 TB; the 21 autosomes are about
   dependence and are conservative.
 
 ## Amendments
+
+**1. The test truth becomes a consensus of dipcall and 1000 Genomes
+transmission (15 October 2026; the gate's result of 14 October seen; no test
+genome's phasing compared with any truth).** The gate found that dipcall on
+one genome's assemblies disagrees with trio transmission in about 0.6 per
+cent of 100 kb units, so only (`difficult`, 3e-3) was testable
+(`WORKLOG.md`, 14 October). Of the two repairs listed there, this amendment
+is the truth repair. The calibration repair is a separate registration, W1b
+(`docs/design/w1b-pooled-plan.md`), committed with this amendment. At this
+commit the runs of HG002 and three test genomes (HG02559, HG00735, HG01243)
+are part done, no rows of any test genome have been computed, and no
+comparison of dipcall with the 1000 Genomes panel has been run.
+
+- **Truth.** For a test genome whose father and mother are both in the 1000
+  Genomes 3,202-sample pedigree (`20130606_g1k_3202_samples_ped_population.txt`,
+  md5 bac176a443f941890ac7b51fb1cabe0d), the truth phases a variant when
+  dipcall's paternal allele equals the paternal allele that transmission
+  gives. Transmission uses the trio's genotypes, not the phase, in the 1000
+  Genomes high-coverage phased panel (`20220422_3202_phased_SNV_INDEL_SV`,
+  each file checked against the panel's `20220804_manifest.txt`): a record at
+  the same position and alleles, the child heterozygous, and exactly one
+  Mendelian assignment, so at least one parent homozygous. Anything else
+  leaves the variant unphased by the truth. Code: `genome_common.transmitted`
+  (tested in `tests/test_kg_transmission.py`), `kg_transmission` and
+  `consensus_truth`; `scripts/kg_trios.py` subsets the panel to the trios.
+  The population is the registered one restricted to pairs whose two
+  variants the consensus phases. The genome-wide HG002 run used the same
+  construction (transmission minus the sites where the hifiasm phase
+  disagreed).
+- **Genomes.** 39 of the 44 test genomes have both parents in the pedigree.
+  HG02559, HG02486, HG01123, NA21309 and HG02109 do not and are not scored.
+  The registered levels (0.05/792, 0.05/3,960) stay.
+- **Gate, replacing the 14 October rule for this truth.** A consensus pair is
+  wrong only where the transmission pair is wrong, so transmission's error
+  rate bounds the consensus truth's, whatever the relation between dipcall's
+  errors and the panel's. NA12878 is the one child here with 1000 Genomes
+  parents (NA12891, NA12892) and an independent truth, the Platinum Pedigree
+  truthset. Take the consecutive pairs of her Pedigree heterozygous calls
+  inside its high-quality regions that both transmission and the Pedigree
+  truth phase, grouped as A1 and A2 do. A unit is wrong when it holds a pair
+  whose relative phase the two disagree on. A (group, beta) is testable when
+  the one-sided 95 per cent exact upper bound on the share of wrong units is
+  at most beta/3 (`benchmarks/w1_consensus_gate.py`). A1 and A2 count
+  testable cells only; A3 and A4 are scored only if (`easy`, 1e-3) is
+  testable, as registered.
+- **Descriptive** (`w1_consensus_gate.py --describe`): the consensus of
+  dipcall and GIAB's trio transmission against v5.0q for HG002 and against
+  GIAB's hifiasm phase transfer for HG005; for each test genome, dipcall
+  against 1000 Genomes transmission and the share of dipcall's variants the
+  consensus phases. Reported with the scores, not used.
+- **Limits stated now.** NA12878 is one genome of European ancestry; the
+  panel's genotype accuracy in African and admixed American trios is assumed
+  to be no worse. The consensus drops pairs where the two truths disagree,
+  and a phaser error at such a pair is not counted. Indels written
+  differently in dipcall and the panel get no transmission label, so the
+  `indel` group shrinks. If HPRC's trio binning used the same parental short
+  reads as the panel (not checked here), dipcall and transmission share an
+  input; the gate's bound does not depend on their independence.
+- **Order of scoring.** W1b's calibration reads 20 of these test genomes.
+  W1 and W1b are scored in one session after their runs end: the input
+  check, `w1_score.py`, then `w1b_score.py`, each run once. No W1b result is
+  computed before W1's scorer has run.
