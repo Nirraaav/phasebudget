@@ -185,3 +185,10 @@ together read 24 to 26 MB/s, so the limit is per draw; at the author's
 request `--workers 10` per genome replaces 6; the 8 phasing slots
 and the 64 GB rule stay. The reasons of amendment 2 for why outputs do not
 change apply unchanged. The run is stopped and restarted from its markers.
+
+*Correction, 14 October, 15:55; no results seen.* The reason given above
+was wrong. With the run's 20 draws reading 25.7 MB/s in total, an extra
+`curl` stream from S3 got 1.07 MB/s, the same share as each draw: the limit
+is the server's link to S3 (about 25 MB/s at that hour), not each draw. Ten
+workers do not raise the total. They stay, since another restart would lose
+the draws in progress, and no output depends on them.
