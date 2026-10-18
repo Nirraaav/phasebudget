@@ -140,6 +140,39 @@ in the parents' calls marks the sites where phasers fail). Four siblings
 sequenced together is also more than most batches have; the `one` and `two`
 sets show what fewer give.
 
+## Amendment 1, 18 October: segments from opposite homozygotes instead of the HMM
+
+**Seen before writing this.** The first run (`2026-10-17_q1_relative_labels.txt`)
+failed (a) with label error 2.7e-2 and certified no `easy` cell. A diagnostic
+that used the parents' transmission only to explain the failure
+(NA12879 and NA12881, 21 chromosomes) found that the fitted HMM called 61% of
+the sites in truly IBD0 segments IBD1 with P(IBD1) >= 0.99; the EM had moved
+its IBD0 state to a pattern with almost no sites where both are heterozygous.
+In truly IBD0 segments 7.7% of informative sites are opposite homozygotes
+(IBS0), never in IBD1 or IBD2. With IBD1 known from the parents, the sibling
+rule labelled 502,761 consecutive pairs of NA12879 with 0 wrong. The rule is
+sound; the segmentation failed.
+
+**Change.** A site is labelled only when two rules agree: the first run's
+HMM rule (P(IBD1) >= 0.99 over the run, 100 kb margins) and a window rule
+with no fitted model. With `W` = 250 kb, the window rule labels a site where
+A is heterozygous and B homozygous when the sites within `W` on both sides
+(both genotypes called, not both 0/0) hold no IBS0 site and at least 25% of
+them are IBS1 (one heterozygous, one homozygous). Two labelled sites relate
+only when they lie in one HMM run and no IBS0 site lies between them.
+Reasons, from the diagnostic's IBD0 rate and not tuned on any label: an
+IBD0 stretch in these data has an IBS0 site about every 13 informative
+sites (some 8 kb), so a 250 kb window inside one holds none with
+probability far below 1e-10; IBD2 has no IBS1 sites with exact genotypes,
+and IBD1 has about half. The window rule alone is not enough: on the
+module's simulated sibships, which draw mostly rare alleles, it labelled
+17 of 8,763 pairs wrongly (short IBD0 stretches without IBS0), where the
+HMM labelled 0 of 8,645; requiring both gave 0 wrong of 8,645. This was
+seen on simulation only, before the rule ran on any Pedigree data. The
+`--labeller hmm` option reproduces the first output. The gate, its levels
+and everything else are unchanged; the rerun writes
+`benchmarks/results/runs/2026-10-18_q1_relative_labels.txt`.
+
 ## Code
 
 `benchmarks/q1_relative_labels.py`; `tests/test_q1_relative_labels.py`
