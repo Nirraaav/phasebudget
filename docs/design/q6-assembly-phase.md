@@ -58,6 +58,25 @@ Q6 passes when (a), (b) and (c) hold. A pass motivates a registered hybrid
 certificate; a fail says that a HiFi-only assembly does not fix the hard
 groups, which is worth stating since assemblies are the usual answer.
 
+## Clarifications, 18 October, before scoring
+
+Written after the assembly and dipcall finished and before any relation was
+compared with a truth, to fix what the gate left open:
+
+- The pairs are consecutive variants of the read-based input
+  (`data/ext_w4_grch38/<chrom>/hetsnv.vcf.gz`, v5.0q's heterozygous calls in
+  its BED); a source relates a pair when it phases both variants in one
+  block (for the assembly: one `hap1` and one `hap2` contig cover each
+  variant's reference span, both in dipcall's BED, `0|1` or `1|0` at the
+  same alleles).
+- (a) uses even chromosomes as stated; (b) uses all 21, since it involves no
+  calibration. (b)'s hard groups are `segdup`, `lowmap`, `tandem` and
+  `indel`, the groups the question names.
+- A group with fewer than 20 qualifying pairs (a) or 20 whatshap errors (b)
+  is not judged; (a) and (b) each need at least one judged group.
+- The scorer checks that its own whatshap and LongPhase relations agree
+  with W4's cached rows on every pair both hold.
+
 ## Code
 
 `benchmarks/q6_assembly_phase.py`; `tests/test_q6_assembly_phase.py` checks
