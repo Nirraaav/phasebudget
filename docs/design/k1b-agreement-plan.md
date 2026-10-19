@@ -130,3 +130,16 @@ LongPhase 2.0.2, hifiasm 0.25.0-r726 (`~/.local/opt/hifiasm`), dipcall 0.3
 (`~/.local/opt/dipcall.kit`), aria2 for the read downloads.
 
 ## Amendments
+
+### Amendment 1, 19 October 2026: the scorer and its first dry run
+
+Written before any test genome's run finished; no test genome was read.
+`benchmarks/k1b_score.py` (committed at 33d53a1, with `q6_assembly_phase.dipcall_values`
+factored out of Q6's table reader, behaviour unchanged) ran with `--dry-run`
+(`benchmarks/results/runs/2026-10-19_k1b_dry_run.txt`, 1,171 s). No Pedigree
+assembly had finished, so the pool was HG002's odd chromosomes alone, split in
+two pseudo-genomes, and HG002's even chromosomes stood in for a test genome:
+no agreement cell violates at 6.94e-4; `segdup` abstains at 1e-3 for both
+phasers with 1,630 and 1,637 pooled units, below the 2,995 the floor needs,
+which is what K1b-2 exists to test with the full pool. A second dry run with
+every pool genome runs before the scorer is run on the test genomes.
