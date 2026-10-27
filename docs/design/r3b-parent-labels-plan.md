@@ -77,3 +77,13 @@ a rerun on `cal_v5` that must reproduce R3's archived output
 once. Deviations are dated amendments below.
 
 ## Amendments
+
+### Amendment 1, 27 October 2026: the scorer rerun, and the score
+
+The generalized scorer (8e82cab) reproduced R3's archived output on
+`cal_v5` in all 164 result lines (the archive alone has a `/usr/bin/time`
+trailer). The registered scoring ran once (`2026-10-27_r3b_score.txt`):
+R3b-1 and R3b-2 are supported. Seen after scoring: because HG005's truth is
+trio transmission and the rows hold only truth-phased pairs, 99.2 to 99.6
+per cent of scored pairs are label-eligible, so R3b-2's trusted share
+describes transmission-informative pairs only. `WORKLOG.md`, 27 October.
