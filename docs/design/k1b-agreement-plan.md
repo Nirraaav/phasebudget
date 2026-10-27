@@ -143,3 +143,16 @@ no agreement cell violates at 6.94e-4; `segdup` abstains at 1e-3 for both
 phasers with 1,630 and 1,637 pooled units, below the 2,995 the floor needs,
 which is what K1b-2 exists to test with the full pool. A second dry run with
 every pool genome runs before the scorer is run on the test genomes.
+
+### Amendment 2, 26 October 2026: the full-pool dry run, NA12885, and the score
+
+Written after the score below; no rule changed. Before the test genomes were
+read, the second dry run used every pool genome
+(`benchmarks/results/runs/2026-10-26_k1b_dry_run_pool.txt`): `segdup`
+certifies at 1e-3 for both phasers, and on HG002's even chromosomes no
+agreement cell violates (smallest p 7.6e-3). The frozen-score certificate
+of K1b-4 violates there in `tandem` at 1e-3 and 3e-3 for both phasers. NA12885's hifiasm log reports `peak_het: -1`; its haplotypes
+are 3.01 and 3.02 Gb and its dipcall heterozygous to homozygous ratio is 1.72
+(other genomes 1.57 to 1.92), so it was kept in the pool. The registered
+scorer then ran once (`2026-10-26_k1b_score.txt`): K1b-1, K1b-2 and K1b-3 are
+supported. `WORKLOG.md`, 26 October, has the numbers.
