@@ -92,3 +92,12 @@ test HG002's even chromosomes. No cell violates at 6.25e-3 (0 wrong picks of
 0.607 (whatshap) and 0.712 (LongPhase) with agreement, against 0.039 and
 0.286 for the frozen-score baseline. The registered scorer runs next,
 unchanged.
+
+### Amendment 2, 27 October 2026: the score
+
+The registered scorer ran once at beb824b
+(`benchmarks/results/runs/2026-10-27_k4b_score.txt`): K4b-1, K4b-2 and K4b-3
+are supported. Seen after scoring: in some duplicated clinical genes
+(PMS2, OTOA, CYP11B1, CYP11B2, PKD1 on NA12877) the agreement rule certifies
+fewer pairs than the frozen score, because the assembly does not relate them.
+`WORKLOG.md`, 27 October.
