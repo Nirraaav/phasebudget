@@ -80,3 +80,15 @@ amendments below.
 `the KCDH server` (KCDH), the third test's Python environment, the K1b outputs.
 
 ## Amendments
+
+### Amendment 1, 27 October 2026: the scorer and its dry run
+
+Written before any test genome's chain was read. `benchmarks/k4b_score.py`
+(9b999f8) ran with `--dry-run`
+(`benchmarks/results/runs/2026-10-27_k4b_dry_run.txt`, 1,121 s): pool
+HG002's odd chromosomes in two pseudo-genomes and the five Pedigree genomes,
+test HG002's even chromosomes. No cell violates at 6.25e-3 (0 wrong picks of
+1,145 genes in every agreement cell). At `r = 1e-2` the certified share is
+0.607 (whatshap) and 0.712 (LongPhase) with agreement, against 0.039 and
+0.286 for the frozen-score baseline. The registered scorer runs next,
+unchanged.
