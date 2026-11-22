@@ -106,3 +106,11 @@ file is committed. Output
 Deviations are dated amendments below.
 
 ## Amendments
+
+### Amendment 1, 22 November 2026, before any scoring
+
+The interval in "Computation" assumed `f > 1/2`. The script takes, for each
+end, whichever Wilson bound of `e` moves `p` outward: the lower bound of `p`
+is the smaller of `(f_lo - e) / (1 - 2e)` at `e_lo` and at `e_hi`, the upper
+bound the larger of the same at `f_hi`. For `f > 1/2` this is the stated
+rule.
