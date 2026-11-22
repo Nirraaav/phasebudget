@@ -62,3 +62,12 @@ so P3 and P4 are not independent of their calibration: sibling and parent
 wrong units share loci (L1 step C). P1 and P2 use the W1b pool, which has no
 member of this family. The 30x assembly may switch phase more often than the
 pool's full-depth assemblies, which makes P2 to P4 harder, not easier.
+
+## Amendment 1 (22 November 2026, before any NA12878 result)
+
+aria2c failed to finish the NA12878 BAM (TLS handshake failures at 199 of
+212 GB). The assembly reads are drawn instead through htslib with
+`scripts/l7_reads.py`: 10 Mb chunks, a read kept when crc32 of
+"78:name" falls below the fraction for about 30x, primary alignments only.
+Unmapped reads are not drawn, which K1b's assemblies included. No result
+of any kind has been computed for NA12878.
