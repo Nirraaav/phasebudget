@@ -119,3 +119,17 @@ two ends, the pair agrees and is wrong; calibration must catch that rate.
    `benchmarks/results/runs/2026-11-22_l2_end_calls.txt`.
 
 ## Amendments
+
+### Amendment 1, 22 November 2026: the dry run
+
+Written before NA12877 or HG005 was read by L2. `benchmarks/l2_end_calls.py`
+(63fed98) ran with `--dry-run` on the server
+(`benchmarks/results/runs/2026-11-22_l2_dry_run.txt`, 780 s). No cell
+violates at 6.25e-3 (at most 1 wrong pick of 1,147 genes). At `r = 1e-2`
+the assembly arm certifies 0.946 (whatshap) and 0.923 (LongPhase) of HG002's
+even-chromosome pairs, and 0.940 and 0.917 of pairs 10 to 100 kb apart. The
+risk stated above shows in the pool: agreeing pairs 10 to 100 kb apart are
+wrong about 3 times in 10,000 (whatshap 18,909 of 62.3 million in `easy`),
+against none up to 10 kb in `easy`, so that bin certifies at 1e-2 and not
+at 1e-3. The read arm certifies few pairs beyond 10 kb (about 0.10), as
+expected from read length. The run on the test genomes follows, unchanged.
