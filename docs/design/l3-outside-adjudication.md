@@ -114,3 +114,15 @@ end, whichever Wilson bound of `e` moves `p` outward: the lower bound of `p`
 is the smaller of `(f_lo - e) / (1 - 2e)` at `e_lo` and at `e_hi`, the upper
 bound the larger of the same at `f_hi`. For `f > 1/2` this is the stated
 rule.
+
+### Amendment 2, 22 November 2026: the run
+
+The script ran once on the server (412 s), output
+`2026-11-22_l3_outside_adjudication.txt`. L3-0 holds (a_in 0.968 WhatsHap,
+0.955 LongPhase), L3-1 is supported (HG005 outside p 0.936 [0.927, 0.945]
+WhatsHap, 0.642 [0.595, 0.686] LongPhase) and L3-2 is supported (HG002
+outside 0.840 [0.814, 0.863], 0.717 [0.664, 0.765]). Labels reach 1.9 to
+14.5 per cent of outside disputes. Seen after the run and not covered by any
+rule: inside HG005's GIAB BED the labels side with the phaser against the
+HPRC dipcall on many SNV disputes (WhatsHap p 0.317, 41 of 60), so part of
+K3b's inside error is key error.
