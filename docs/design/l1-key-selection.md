@@ -104,3 +104,22 @@ is attributed to lost power and Rule B fails.
 `benchmarks/l1_key_selection.py`; output
 `benchmarks/results/runs/2026-11-22_l1_key_selection.txt`, header printing
 every parameter. Key labels are cached in `data/l1/keys/`.
+
+## Amendment 1 (22 November 2026, before any scoring)
+
+A smoke run of the key labels on chr21, which reads no phasing and no wrong
+flag, showed that the family key as written cannot work. On NA12879, dipcall
+on the child's hifiasm assembly and parental transmission disagree on the
+paternal allele at 12,455 of 25,938 variants both label. The K1 assemblies
+are single-sample hifiasm assemblies without trio binning, so dipcall's
+first allele is hap1 of an arbitrary contig orientation, not the paternal
+allele. HG002's HPRC assembly is trio-binned and shows 2 disagreements of
+21,213 on the same chromosome, so Step A is unchanged.
+
+The family key is redefined on links. A link is labelled when the child's
+assembly relates both variants (the Q6 contig rule, `q6_assembly_phase.relation`
+on the assembly values cached by K1b in `data/k1/tables/phifi_<child>_30_<chrom>.json`),
+transmission labels both variants, and the two give the same relation (same
+haplotype or opposite). For a trio-binned assembly this equals the consensus
+key on that link, apart from links across contigs, which the contig rule
+leaves unlabelled. Rules A and B are unchanged.
