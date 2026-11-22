@@ -1,0 +1,64 @@
+# L7: NA12878 HiFi, five predictions registered before scoring
+
+Registered 22 November 2026, before any NA12878 HiFi phasing exists. The
+`phifi_NA12878` run was started once for R1 part (c) on 16 October and
+stopped after variant extraction on a few chromosomes; no phase was computed
+and nothing was compared with a truth. NA12878's ONT data were scored in X8,
+K3 and R1; her HiFi reads were not.
+
+## Data
+
+- Reads: Platinum Pedigree HiFi, `NA12878.GRCh38.haplotagged.bam`
+  (platform `phifi_NA12878`, `benchmarks/genome_common.py`), depths 30x, 20x
+  and 10x, whatshap and LongPhase, 21 confirmatory chromosomes, the same
+  pipeline as W1b and K1b (`benchmarks/confidence_run.py`).
+- Truth: the Platinum Pedigree truthset for NA12878. Its phase comes from
+  transmission in the pedigree, not from an assembly.
+- Assembly: single-sample hifiasm 0.25.0 and dipcall 0.3, as in K1b, with one
+  stated deviation: the reads are a random subsample to about 30x (the K1b
+  pool used every read). NA12877's full-depth assembly took 67 hours, which
+  does not fit the schedule. The subsample fraction is fixed from the BAM's
+  read count and mean read length before hifiasm runs, seed 78.
+- Parents for the family key: NA12891 and NA12892 genotypes from the 1000
+  Genomes high-coverage panel (`data/kg_panel`).
+
+## Predictions and decision rules
+
+Cells are (depth, phaser, beta, group) with betas 3e-4, 1e-3, 3e-3, delta
+0.05, groups `easy`, `difficult`, `segdup`, `lowmap`, `tandem`, `indel`, 100
+kb units, as in W1b and K1b.
+
+- **P1, W1b's cutoffs break on all links.** W1b's pooled thresholds (HG002
+  and the 20 consensus-truth HPRC pool genomes, `benchmarks/w1b_score.py`),
+  tested on NA12878 against the Pedigree truth: at least one cell in
+  `segdup`, `lowmap` or `indel` violates at 0.05/108. This is L1's
+  prediction; NA12878 shares no family with the W1b pool.
+- **P2, they hold on links the family key labels.** Same thresholds, test
+  links restricted to those where NA12878's assembly relates the pair (Q6
+  contig rule) with the relation transmission from NA12891 and NA12892 gives
+  (L1 amendment 1's key): 0 violating cells at 0.05/108. Random control as
+  in L1: links kept at random with the same share per cell; reported.
+- **P3, K1b replicates.** K1b's pooled agreeing-pair thresholds
+  (`benchmarks/k1b_score.py` pool), agreement with NA12878's assembly, 30x,
+  both phasers: 0 violating cells at 0.05/36; `segdup` at 1e-3 certifies
+  with trusted share at least 0.5 for one phaser.
+- **P4, L2 replicates.** L2's end-variant rule and pool
+  (`benchmarks/l2_end_calls.py`), assembly arm, r = 1e-2: L2-1 validity
+  holds, and at least 0.7 of NA12878's within-gene pairs 10 to 100 kb apart
+  are certified for one phaser.
+- **P5, the benchmark gap with an assembly-free truth.** At 30x, of wrong
+  pairs against the Pedigree truth, the share with a variant outside the GIAB
+  HG001 v4.2.1 benchmark BED is at least 0.5 for both phasers, and the wrong
+  rate per pair outside is at least 3 times inside.
+
+P1 and P5 need no assembly. If the assembly is not done by 25 November, P1
+and P5 are scored alone and P2 to P4 later, each still before its own first
+comparison with the truth.
+
+## Known limits
+
+NA12878 is the mother of the five Pedigree children in the K1b and L2 pools,
+so P3 and P4 are not independent of their calibration: sibling and parent
+wrong units share loci (L1 step C). P1 and P2 use the W1b pool, which has no
+member of this family. The 30x assembly may switch phase more often than the
+pool's full-depth assemblies, which makes P2 to P4 harder, not easier.
