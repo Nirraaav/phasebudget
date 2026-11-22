@@ -26,14 +26,15 @@ independent and each holds a trusted wrong pair with probability `r`, then
 
 This is exact for the test as implemented, given `n` and `r`. It is not
 monotone in `n` (`k*` steps up by one at a time), so "units needed for power
-`pi`" is defined as the smallest `n` with (1) at least `pi` and (1) at least
-`pi` for every larger `n` up to `2n` (checked numerically).
+`pi`" is defined through the predicate "(1) is at least `pi` at `n` and at
+50 evenly spaced points of `[n, 2n]`", and `units_needed` finds the `n` where
+it turns true by bisection, to 0.1%, from the `r = 0` floor upward.
 
 Special cases:
 
 - `r = 0`: (1) is 1 when `k*(n) >= 0`, that is `(1 - beta)^n <= delta`, so
   `n >= ln(1/delta) / -ln(1 - beta)`, about `ln(1/delta)/beta`. At
-  `delta = 0.05` this is 2,995 units at `beta = 1e-3`, 999 at `3e-3` and
+  `delta = 0.05` this is 2,995 units at `beta = 1e-3`, 998 at `3e-3` and
   9,985 at `3e-4`. This is the floor met in W3 and K1a.
 - `0 < r < beta`: the normal approximation gives
 
