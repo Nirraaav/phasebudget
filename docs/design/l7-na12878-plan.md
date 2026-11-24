@@ -71,3 +71,23 @@ aria2c failed to finish the NA12878 BAM (TLS handshake failures at 199 of
 "78:name" falls below the fraction for about 30x, primary alignments only.
 Unmapped reads are not drawn, which K1b's assemblies included. No result
 of any kind has been computed for NA12878.
+
+## Amendment 2: scorer and dry run (22 November 2026, before any NA12878 result)
+
+The scorer is `benchmarks/l7_score.py`, with `tests/test_l7_score.py` for P5's
+inside and outside split. It changes no rule above. It reuses W1b's pool and
+`learn_then_test_by_group` (P1, P2), L1's `rows_with_pos`, `restrict` and
+`matched_random` with a family key built from the test genome's K1b table and
+its own parents' panel genotypes (P2), K1b's `pair_rows` and pool (P3), and
+L2's extraction, tallies and pool (P4). Three details the registration left
+open:
+
+- P2's random control keeps links at random with the key's share per group,
+  seed 0, as in L1. It is reported and decides nothing.
+- P4's level is 0.05 over this test's cells: 2 phasers times 2 targets, so
+  0.05/4, built the way L2 built 0.05/8 for two test genomes.
+- P5 counts a pair inside when both variants lie in the BED, as K3 did.
+
+`--no-assembly` scores P1 and P5. `--dry-run` puts NA12879 (parents NA12877
+and NA12878) in NA12878's place and reads no NA12878 phase. NA12879 is in the
+K1b and L2 pools, so the dry run's P3 and P4 numbers check the code only.
