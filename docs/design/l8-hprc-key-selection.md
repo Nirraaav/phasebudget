@@ -56,3 +56,23 @@ disagreement counts bound how often dipcall and transmission differ where
 both phase; they do not bound dipcall's error where transmission is
 missing. The random control separates selection from lost power, not from
 truth error.
+
+## Result (24 November 2026, `2026-11-24_l8_test.txt`)
+
+All three rules hold, so L8 is supported.
+
+- **L8-1 holds.** At 30x the ratio is above 3 in 19 of 19 genomes for both
+  phasers; smallest 14.28 (whatshap, HG02257) and 31.92 (LongPhase, NA19240).
+- **L8-2 holds.** On all links 1,221 cells violate at 2.44e-5, and every one
+  of the 19 genomes has a violating `segdup`, `lowmap`, `tandem` or `indel`
+  cell.
+- **L8-3 holds.** On key links no cell violates.
+
+The random control, which keeps the key's share of links per cell at random,
+has 1,159 violating cells and 19 of 19 genomes with a violating hard or indel
+cell. So the key's 0 comes from which links it keeps, not from how many.
+Links where dipcall and transmission both phase but disagree are 0.0586 per
+cent of dipcall-labelled links over the 114 (genome, depth, phaser) rows
+(range 0.038 to 0.084 per cent), and the phaser is wrong against dipcall on
+7.5 per cent of them, close to the 8.2 per cent in development. The known
+limit above still applies.
