@@ -91,3 +91,29 @@ open:
 `--no-assembly` scores P1 and P5. `--dry-run` puts NA12879 (parents NA12877
 and NA12878) in NA12878's place and reads no NA12878 phase. NA12879 is in the
 K1b and L2 pools, so the dry run's P3 and P4 numbers check the code only.
+
+## Result (24 November 2026, `2026-11-24_l7_score.txt`, 9,325 s)
+
+All five predictions are supported.
+
+- **P1 holds.** On all links, 31 of 108 cells violate at 0.05/108: 13
+  `segdup`, 11 `lowmap`, 6 `indel`, 1 `tandem`.
+- **P2 holds.** On links the family key labels, 0 of 108 cells violate. The
+  random control (key's share kept at random per group) has 20 violating
+  cells, so the key's 0 is not lost power.
+- **P3 holds.** With K1b's pool thresholds on agreeing pairs at 30x, no cell
+  violates at 0.05/36 (smallest p 0.90). `segdup` at 1e-3 certifies with
+  trusted share 0.779 (whatshap) and 0.779 (LongPhase). At 3e-4 `segdup`
+  does not certify for either phaser.
+- **P4 holds.** At r = 1e-2 no cell violates at 0.05/4 (1 and 2 wrong picks
+  of about 2,460), and the certified share of within-gene pairs 10 to 100 kb
+  apart is 0.904 (whatshap) and 0.893 (LongPhase). At r = 1e-3 that share is
+  0 for both.
+- **P5 holds.** At 30x the share of wrong pairs with a variant outside the
+  GIAB HG001 v4.2.1 BED is 0.914 (whatshap) and 0.848 (LongPhase); the wrong
+  rate per pair outside over inside is 40.9 and 23.0.
+
+The known limits above still apply: NA12878 is the mother of the five
+Pedigree children in the K1b and L2 pools, so P3 and P4 are not independent
+of their calibration. P1 and P2 use the W1b pool, which has no member of
+this family.

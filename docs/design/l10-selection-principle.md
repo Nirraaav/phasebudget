@@ -78,6 +78,14 @@ calibration's label rule would also label, selected towards easy links.
 | K1b-4, frozen score | same pool, all pairs | NA12877 and HG005, all pairs | matched | 0 / 50 with a trusted unit | same file, 26 Oct |
 | K4b | K1b pool, within-gene calls with end-to-end chain agreement | NA12877, HG005, same rule | matched | 0 / 8 | `2026-10-27_k4b_score.txt`, 27 Oct |
 | L2 | K1b pool, end-variant agreement | NA12877, HG005, same rule | matched | 0 / 8 | `2026-11-22_l2_end_calls.txt`, 22 Nov |
+| L7 P1 (registered) | W1b pool (HG002 and 20 HPRC genomes, consensus key) | NA12878 HiFi, Pedigree truth, all links | mismatched | 31 / 108 | `2026-11-24_l7_score.txt`, 24 Nov |
+| L7 P2 (registered) | as P1 | NA12878, links her assembly-and-transmission key labels | matched | 0 / 108 | same file, 24 Nov |
+| L7 P2, random | as P1 | NA12878, key's share of links kept at random | mismatched | 20 / 108 | same file, 24 Nov |
+| L7 P3 (registered) | K1b pool, agreeing pairs | NA12878 30x, agreeing pairs | matched | 0 / 36 | same file, 24 Nov |
+| L7 P4 (registered) | L2 pool, end-variant agreement | NA12878, same rule | matched | 0 / 4 | same file, 24 Nov |
+| L8, all links (registered) | W1b pool | 19 held-out HPRC genomes, dipcall truth alone, all links | mismatched | 1,221 / 2,052 | `2026-11-24_l8_test.txt`, 24 Nov |
+| L8, key links (registered) | W1b pool | same genomes, consensus-key links | matched | 0 / 2,052 | same file, 24 Nov |
+| L8, random | W1b pool | same genomes, key's share kept at random | mismatched | 1,159 / 2,052 | same file, 24 Nov |
 
 ### Counterexamples and cases outside the principle
 
