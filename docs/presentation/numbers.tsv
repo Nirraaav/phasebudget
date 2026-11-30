@@ -73,3 +73,9 @@ sec:na12878 (Section 15)	Test 12 P3: segdup links trusted at 1e-3, WhatsHap	78 p
 sec:na12878 (Section 15)	Test 12 P4: far gene pairs answered by end rule, WhatsHap	90 per cent	benchmarks/results/runs/2026-11-24_l7_score.txt	377	10-100 kb share 0.9041
 sec:na12878 (Section 15)	Test 12 P4: far gene pairs answered by end rule, LongPhase	89 per cent	benchmarks/results/runs/2026-11-24_l7_score.txt	379	10-100 kb share 0.8927
 sec:na12878 (Section 15)	Test 12 P5: share of errors outside region, WhatsHap / LongPhase	91 / 85 per cent	benchmarks/results/runs/2026-11-24_l7_score.txt	382	share of wrong outside 0.9135
+sec:whatshap (Section 5.5 Three more random draws)	smallest Nanopore cap-3 gap over new draws	12.9	benchmarks/results/runs/2026-11-27_seeds_ont.txt	8	+12.90 [+11.96, +13.84]
+sec:whatshap (Section 5.5 Three more random draws)	largest Nanopore cap-3 gap over new draws	15.7	benchmarks/results/runs/2026-11-27_seeds_ont.txt	36	+15.71 [+14.42, +16.98]
+sec:whatshap (Section 5.5 Three more random draws)	largest HG002 HiFi cap-3 gap over new draws	0.67	benchmarks/results/runs/2026-11-27_seeds_hifi.txt	4	+0.67 [+0.48, +0.88]
+sec:whatshap (Section 5.5 Three more random draws)	smallest HG002 HiFi cap-3 gap and largest cap-3 p (below 0.004)	0.23	benchmarks/results/runs/2026-11-27_seeds_hifi.txt	28	3.57e-03       +0.23 [+0.02, +0.44]
+sec:whatshap (Section 5.5 Three more random draws)	largest HG005 cap-3 gap over new draws	0.65	benchmarks/results/runs/2026-11-27_seeds_hg005.txt	12	+0.65 [+0.42, +0.90]
+sec:whatshap (Section 5.5 Three more random draws)	largest cap-10/15 gap (Nanopore 30x seed 1, cap 10)	0.26	benchmarks/results/runs/2026-11-27_seeds_ont.txt	6	1.73e-06       +0.26 [+0.12, +0.39]

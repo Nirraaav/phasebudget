@@ -174,6 +174,11 @@ if SEEDS:
     if PLATFORM not in ("hifi", "ont", "hg005"):
         raise ValueError("PHASEBUDGET_SEEDS applies to the hifi, ont and hg005 runs only")
     DATA = DATA.with_name(DATA.name + "_seeds")
+    # NCBI refuses more than a few parallel range reads ("Device or resource busy", 28 November);
+    # GIAB's S3 bucket mirrors the same files (sizes equal, a 1 MB range at 1 GB has equal md5).
+    if "BAM_URL" in globals():
+        BAM_URL = BAM_URL.replace("https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/",
+                                  "https://giab.s3.amazonaws.com/")
     DEPTHS = tuple(f"{d}s{s}" for d in DEPTHS if d != "full" for s in SEEDS)
     MODES = ("realign",)
 

@@ -1126,8 +1126,10 @@ informative, gives a certificate for that population and no other.
 
 \paragraph{Limitations.} The selection results rest on HG002 for ONT, the
 tool-level tests and the trio, with HG005 replicating the HiFi results; only
-SNVs inside the v4.2.1 benchmark regions were measured there, and every
-subsample used one seed. The certificate assumes independent units, and at
+SNVs inside the v4.2.1 benchmark regions were measured there. Every
+lower-depth subsample was redrawn with three more seeds, and in all 21 new
+draws optimal selection beat greedy at cap 3 ($p<0.004$ each; at caps 10 and
+15, 3 of 42 comparisons reached $p<0.05$, split both ways). The certificate assumes independent units, and at
 100\,kb they are not independent in the hard groups: over every genome with
 a full truth, wrong units of the same (platform, depth, phaser, group)
 adjoined more often than under a within-chromosome permutation in 181 of 576

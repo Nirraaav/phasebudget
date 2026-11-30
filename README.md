@@ -192,9 +192,11 @@ each on a 96-core server; one hifiasm assembly took up to 67 hours.
 - The guarantee assumes independent 100 kb units. In the hard strata wrong
   units cluster (181 of 576 tests); merging units to 200 and 300 kb changed
   no decision (development).
-- Every lower-depth subsample in the read-selection runs used one random
-  seed. Reruns with seeds 1 to 3 (`PHASEBUDGET_SEEDS`,
-  `benchmarks/score_seeds.py`) are in progress.
+- Each lower-depth subsample in the read-selection runs was redrawn with
+  seeds 1 to 3 (`PHASEBUDGET_SEEDS`, `benchmarks/score_seeds.py`; results in
+  `benchmarks/results/runs/2026-11-27_seeds_*.txt`). In all 21 new draws
+  optimal selection made fewer errors than greedy at cap 3; at caps 10 and 15,
+  3 of 42 comparisons reached p < 0.05, two of them favouring greedy.
 - NA12877 and NA12878 are related to calibration genomes in some tests;
   HG005 is the unrelated test genome and has no indel truth. Truth sets have
   their own errors, and outside benchmark regions some counted errors may be

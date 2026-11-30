@@ -284,7 +284,12 @@ def read_growth_gb(starting=()) -> float:
     for d in common.DATA.glob("chr*"):
         bams = list(d.glob("*.bam"))
         if bams or d.name in starting:
-            used = sum(b.stat().st_size for b in bams) / 1e9
+            used = 0.0
+            for b in bams:
+                try:
+                    used += b.stat().st_size / 1e9
+                except FileNotFoundError:  # a subsample renamed its .part.bam meanwhile (28 November)
+                    pass
             total += max(0.0, READ_GB_PER_MB * LENGTH_MB[d.name] - used)
     return total
 

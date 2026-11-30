@@ -960,7 +960,8 @@ cap & HG002 HiFi & HG002 Nanopore & HG005 HiFi\\
 \end{center}
 
 Lower depths showed the same pattern, stronger on Nanopore (up to
-$+15.01$ at cap 3 and 10$\times$). So the choice of reads changes accuracy
+$+15.01$ at cap 3 and 10$\times$), and it held in three new random draws
+(below). So the choice of reads changes accuracy
 at cap 3, on Nanopore also at cap 5, and never at cap 10 or 15. At cap 3 on
 HiFi, the greedy left 7.6 per cent of links resting on a single kept read,
 against 3.1 per cent for optimal, and such one-read links were wrong 11.25
@@ -970,6 +971,66 @@ links at cap 3), and merging helped on HiFi only at 10$\times$ (on Nanopore
 at caps 3 and 5 at every depth). The simulation had used much higher error
 rates than real HiFi reads have. The posterior margin did rank wrong links
 well (area under the curve 0.961, where 1 is perfect and 0.5 is guessing).
+
+\paragraph{Three more random draws.} Each lower-depth sample is a random
+subset of the full reads, and the numbers above came from one draw. To check
+that they are not luck of that draw, I drew three more subsets (seeds 1 to 3)
+at each lower depth: HG002 HiFi at 10, 15 and 20$\times$, HG002 Nanopore at
+10, 20 and 30$\times$, and HG005 HiFi at 10$\times$. That gives 21 new
+samples, each scored on all 21 chromosomes in the same way
+(Figure~\ref{fig:seeds}).
+
+\begin{itemize}
+\item Cap 3: optimal made fewer errors in all 21 samples, with $p<0.004$ in
+  every one. The gap was 0.23 to 0.67 per 10{,}000 on HG002 HiFi, 0.42 to
+  0.65 on HG005, and 12.9 to 15.7 on Nanopore.
+\item Cap 5: optimal was ahead in 20 of 21 samples. The Nanopore gap (1.3 to
+  2.7) was significant in all 9; the HiFi gap (at most 0.17) reached
+  $p<0.05$ in 5 of 9 HG002 samples and 1 of 3 HG005 samples.
+\item Caps 10 and 15: every gap stayed within 0.26 of zero. Of these 42
+  comparisons, 3 reached $p<0.05$: two favoured greedy (by 0.03 and 0.08)
+  and one favoured optimal (by 0.26). About 2 such results are expected by
+  chance in 42 tests.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=hifi,width=6.6cm,height=5cm,xmin=0.5,xmax=4.5,ymin=-0.15,ymax=0.75,
+  xtick={1,2,3,4},xticklabels={3,5,10,15},xlabel={cap},
+  ylabel={greedy minus optimal, per 10{,}000},title={HiFi},title style={font=\small},
+  legend style={font=\scriptsize,draw=none,at={(0.97,0.97)},anchor=north east},
+  tick label style={font=\scriptsize},label style={font=\scriptsize}]
+\addplot[only marks,mark=*,mark size=1.6pt,keep] coordinates {
+  (0.88,0.67) (0.88,0.54) (0.88,0.39) (0.88,0.63) (0.88,0.48) (0.88,0.40) (0.88,0.23) (0.88,0.43) (0.88,0.39)
+  (1.88,0.10) (1.88,0.11) (1.88,0.10) (1.88,0.17) (1.88,0.08) (1.88,0.03) (1.88,-0.06) (1.88,0.10) (1.88,0.01)
+  (2.88,-0.02) (2.88,-0.03) (2.88,-0.08) (2.88,-0.03) (2.88,0.03) (2.88,0.01) (2.88,0.00) (2.88,0.01) (2.88,0.02)
+  (3.88,0.01) (3.88,0.00) (3.88,0.04) (3.88,-0.02) (3.88,-0.03) (3.88,0.02) (3.88,-0.01) (3.88,0.00) (3.88,-0.01)};
+\addplot[only marks,mark=triangle*,mark size=2pt,orange] coordinates {
+  (1.12,0.46) (1.12,0.42) (1.12,0.65) (2.12,0.08) (2.12,0.01) (2.12,0.11)
+  (3.12,0.01) (3.12,-0.01) (3.12,0.00) (4.12,0.00) (4.12,0.00) (4.12,-0.01)};
+\draw[gray,dashed] (axis cs:0.5,0) -- (axis cs:4.5,0);
+\legend{HG002 (9 draws), HG005 (3 draws)}
+\end{axis}
+\begin{axis}[at={(hifi.east)},anchor=west,xshift=1.4cm,width=6.6cm,height=5cm,
+  xmin=0.5,xmax=4.5,ymin=-1,ymax=17,xtick={1,2,3,4},xticklabels={3,5,10,15},
+  xlabel={cap},title={Nanopore, HG002 (9 draws)},title style={font=\small},
+  tick label style={font=\scriptsize},label style={font=\scriptsize}]
+\addplot[only marks,mark=square*,mark size=1.5pt,red!70!black] coordinates {
+  (1,13.97) (1,12.90) (1,13.39) (1,15.42) (1,14.09) (1,14.09) (1,15.55) (1,14.77) (1,15.71)
+  (2,1.46) (2,1.51) (2,1.27) (2,1.98) (2,1.49) (2,1.70) (2,2.59) (2,2.10) (2,2.74)
+  (3,0.26) (3,0.06) (3,-0.11) (3,0.06) (3,-0.07) (3,-0.10) (3,0.04) (3,-0.05) (3,0.04)
+  (4,0.06) (4,-0.04) (4,0.01) (4,0.05) (4,0.01) (4,-0.02) (4,0.00) (4,-0.01) (4,-0.01)};
+\draw[gray,dashed] (axis cs:0.5,0) -- (axis cs:4.5,0);
+\end{axis}
+\end{tikzpicture}
+\caption{Each dot is one new random draw of reads at a lower depth. Above
+the dashed line, optimal made fewer errors than greedy. Every draw shows the
+same pattern: a clear gain at cap 3, a smaller one at cap 5 (large on
+Nanopore), and none at caps 10 and 15. The two panels have different
+scales.}
+\label{fig:seeds}
+\end{figure}
 
 \subsection{Step 3: the change inside WhatsHap}
 
@@ -2324,9 +2385,9 @@ read-selection ideas are in Section~\ref{sec:whatshap}.
 %=====================================================================
 
 \begin{itemize}
-\item Optimal selection helped only at cap 3; most selection results are on
-  HG002 (HG005 replicates HiFi), only single-letter sites inside the
-  benchmark region were scored, and every lower-depth sample used one seed.
+\item Optimal selection helped only at cap 3 (on Nanopore also at cap 5);
+  most selection results are on HG002 (HG005 replicates HiFi), and only
+  single-letter sites inside the benchmark region were scored.
 \item The flags, the parent check on outside errors, and the error-cause
   breakdown were measured on one or two people, not yet tested on new
   people.
@@ -2387,6 +2448,7 @@ result & proved & \makecell{tested on\\unseen data} & \makecell{measured on\\dat
 the best choice of reads is a min-cost flow & \ding{51} & & \\
 WhatsHap's greedy keeps 93 to 96\% of the best weight & & & \ding{51}\\
 best choice cuts errors 42\% at cap 3, none at cap 15 (Test 1) & & \ding{51} & \\
+library gain at cap 3 repeats in 21 of 21 new random draws & & \ding{51} & \\
 one genome-wide cutoff breaks on a new person (Test 2) & & \ding{51} & \\
 per-type cutoffs hold in all 582 easy cells (Tests 3 to 6) & & \ding{51} & \\
 one person is never enough data for duplications & \ding{51} & & \\
