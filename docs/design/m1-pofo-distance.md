@@ -96,7 +96,7 @@ distance are reported and decide nothing.
 - HG001's parental truth is the Pedigree phase oriented by its G1 parents;
   sites where neither parent is homozygous do not orient it.
 
-## Amendment 1 (1 December 2026, 15:40)
+## Amendment 1 (1 December 2026, 15:27)
 
 The HG001 test run stopped before scoring anything: the Platinum Pedigree
 truthset does not contain NA12891 or NA12892, so the orientation stated
