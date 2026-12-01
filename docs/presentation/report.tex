@@ -16,6 +16,7 @@
 \usepackage{etoolbox}
 \usepackage{multicol}
 \usepackage{pifont,makecell}
+\input{summary-m1.tex}
 % keep each code block on one page
 \BeforeBeginEnvironment{lstlisting}{\par\noindent\begin{minipage}{\linewidth}}
 \AfterEndEnvironment{lstlisting}{\end{minipage}\par}
@@ -90,6 +91,10 @@ assembly to agree worked on three new people. Pooling 21 people without that
 check failed, because the answer key used for tuning only covered easy
 links. That explanation was then confirmed on 19 new people and on NA12878.
 
+A last section adds a second omic layer: Nanopore reads carry methylation,
+so imprinted regions name each copy's parent and the phase carries the name
+along the chromosome. \MOneAbstract
+
 The report also covers the simulation study that came first, warning flags
 computed from a sample's own reads, and the ideas that did not work.
 \end{minipage}
@@ -157,7 +162,7 @@ on people not used for tuning, finds why promises break, and measures the
 read selector that WhatsHap ships. All data are public, all runs were on the
 KCDH server, and every number comes from a run file and a scoring script in
 \code{github.com/Nirraaav/phasebudget}. The file
-\code{docs/presentation/numbers.tsv} links 74 of the report's main numbers
+\code{docs/presentation/numbers.tsv} links 89 of the report's main numbers
 to the run file and line they come from, and
 \code{scripts/check\_report\_numbers.py} checks that each one is still
 there. Figure~\ref{fig:glance} lists the
@@ -215,7 +220,7 @@ result into these three kinds.
   \node[h,right=6mm of h2] (h3) {Question 2};
   \node[s,below=of h3,fill=orange!15] (d1) {\S\ref{sec:promise} the trust method};
   \node[s,below=of d1] (d2) {\S\ref{sec:held}--\ref{sec:keys} results, limits, fixes};
-  \node[s,below=of d2] (d3) {\S\ref{sec:genes}--\ref{sec:na12878} genes, benchmarks, flags, parents};
+  \node[s,below=of d2] (d3) {\S\ref{sec:genes}--\ref{sec:m1} genes, benchmarks, flags, parents, methylation};
   \node[h,right=6mm of h3] (h4) {wrap-up};
   \node[s,below=of h4] (e1) {\S\ref{sec:rule} one rule behind the results};
   \node[s,below=of e1] (e2) {\S\ref{sec:honest}--\ref{sec:limits} failed ideas, limits};
@@ -372,8 +377,8 @@ by copy (Figure~\ref{fig:omics}).
   letters, so a phase tells which copy each RNA molecule came from.
 \item \emph{Methylation.} Chemical marks on DNA switch genes off, sometimes
   only on the copy from one parent (imprinting). Nanopore reads record these
-  marks, and a phase groups them by copy. Section~\ref{sec:honest} reports
-  one attempt to use them to tell which copy came from which parent.
+  marks, and a phase groups them by copy. Section~\ref{sec:m1} measures
+  how phase errors reach a parent-of-origin label built this way.
 \item \emph{Diagnosis.} Two harmful variants in one gene mean a healthy
   carrier if they are on the same copy and a sick child if not
   (Section~\ref{sec:bio}).
@@ -2292,6 +2297,71 @@ pool with nobody from her family. Not reached: \grp{segdup} at
 $3\times10^{-4}$, gene calls at $10^{-3}$.
 
 %=====================================================================
+\section{Parent of origin from methylation (M1)}\label{sec:m1}
+%=====================================================================
+
+This section joins a second omic layer to the phase. A Nanopore read records
+5mC methylation on the same molecule as its letters. At an imprinted DMR one
+parent's copy is methylated, so the methylation of each phased copy names
+that copy's parent, and the phase carries the name to every variant of the
+block. A variant's label can be wrong because the DMR is not imprinted the
+listed way in this person (a methylome error) or because the phase between
+the DMR and the variant is wrong (a phasing error).
+
+\paragraph{Method.} Every read over the 383 DMRs listed by Akbari et
+al.~\cite{akbari2022} is haplotagged three ways (by the answer key, by
+WhatsHap and by LongPhase at 30$\times$), and \code{modkit} gives each copy's
+methylation. A DMR is called when one copy is at least 0.2 more methylated
+over at least 5 CpGs, and each variant takes the label of its nearest called
+DMR. The DMR table has a column naming the earlier studies that reported
+each DMR; 68 DMRs are \emph{replicated} (two or more studies) and 315 are
+single-study. Labels are scored against the parents.
+
+\paragraph{Development on HG002.} The error split by that column
+(Table~\ref{tab:m1}). Every DMR call that named the wrong parent came from a
+single-study DMR. Near a replicated DMR the labels were almost all right,
+and beyond 1\,Mb a third were wrong, because the phase collects switch errors
+with distance. Two certificates were tried first, a Learn then Test distance
+from the DMR within which few imprinted loci hold a wrong label, alone and
+with stricter methylation rules. Neither certified anything at any distance:
+there are about 32 replicated loci, and one isolated wrong site fails a whole
+locus.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \makecell{DMRs\\called} & \makecell{name the\\wrong parent} & \makecell{labels wrong,\\under 100\,kb} & \makecell{labels wrong,\\1\,Mb or more}\\
+\midrule
+replicated, WhatsHap & 41 & 0 & 0.010 & 0.325\\
+replicated, LongPhase & 41 & 0 & 0.000 & 0.332\\
+single-study, WhatsHap & 81 & 15 & 0.256 & 0.376\\
+single-study, LongPhase & 80 & 15 & 0.234 & 0.379\\
+\bottomrule
+\end{tabular}
+\caption{Parent of origin from methylation on HG002 Nanopore (development,
+\code{2026-12-01\_m1\_dev.txt}).}
+\label{tab:m1}
+\end{table}
+
+\paragraph{The registered test.} Because the split was found on HG002, three
+predictions were written and pushed to the public repository before any
+methylation of HG001 or HG005 was read
+(\code{docs/design/m1-pofo-distance.md}): replicated DMRs rarely name the
+wrong parent (M1-1), single-study DMRs do in at least 5 per cent of calls
+(M1-2), and replicated-DMR labels are wrong for at most 3 per cent of variants
+under 100\,kb and at least 10 per cent beyond 1\,Mb (M1-3), in each of 4
+(person, phaser) cells.
+
+\MOneResults
+
+\paragraph{Caveat.} M1-3 was about shares of variants, not a certificate:
+one switch error flips every label beyond it, so labels in a block are not
+independent. That is also why the far-from-DMR error differs so much between
+genomes.
+
+%=====================================================================
 \section{One rule that explains the results}\label{sec:rule}
 %=====================================================================
 
@@ -2353,10 +2423,12 @@ read-selection ideas are in Section~\ref{sec:whatshap}.
   86 per cent on HG002 Nanopore, but \grp{segdup} passed nowhere.
 \item With the complete T2T reference (CHM13), 25 of 27 confidently wrong
   links stayed wrong.
-\item Telling the parent of origin from methylation failed: phase blocks
-  carried the parent label to the wrong parent for 16.2 per cent of 198{,}729
-  sites near imprinted regions~\cite{akbari2022}. Trusted blocks had 0 wrong
-  of 586, but the phaser was right on all 586 too.
+\item Trusted blocks did not help with parent of origin from methylation:
+  whole phase blocks carried the parent label to the wrong parent for 16.2
+  per cent of 198{,}729 sites near imprinted regions~\cite{akbari2022};
+  trusted blocks had 0 wrong of 586, but the phaser was right on all 586 too.
+  Section~\ref{sec:m1} found where that error comes from. A per-locus
+  certificate of the label also certified nothing.
 \item Labels from two siblings without parents had an error of
   $2.73\times10^{-2}$, and $2.82\times10^{-3}$ after a repair, where
   $10^{-4}$ was needed. Two siblings cannot tell unshared stretches from
@@ -2436,6 +2508,10 @@ read-selection ideas are in Section~\ref{sec:whatshap}.
   hard-region errors are backed by the reads. Flags from a sample's own
   reads make tandem repeats pass, and labels from parents work for a new
   sequencing batch.
+\item Parent of origin from methylation: on HG002, DMRs reported by two or
+  more studies named the right parent in 41 of 41 calls and single-study DMRs
+  were wrong in 15 of 81; labels were nearly all right within 100\,kb of a
+  replicated DMR and a third wrong beyond 1\,Mb. \MOneConclusion
 \end{enumerate}
 
 \begin{table}[h]
@@ -2459,6 +2535,8 @@ most errors lie outside the benchmark region (Tests 10, 12) & & \ding{51} & \din
 parent labels work for a new batch (Test 9) & & \ding{51} & \ding{51}\\
 most hard-region errors are backed by the reads & & & \ding{51}\\
 flags from a sample's own reads make tandem repeats pass & & & \ding{51}\\
+replicated DMRs name the right parent, single-study ones often not (M1) & & \MOneTick & \ding{51}\\
+label error grows with distance from the DMR (failed on new people) & & & \ding{51}\\
 one rule explains every broken promise (Section~\ref{sec:rule}) & & & \ding{51}\\
 \bottomrule
 \end{tabular}

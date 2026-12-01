@@ -1,0 +1,11 @@
+M1 test: platform hg005_ont, commit d5f9ac1, chromosomes chr1 chr2 chr3 chr4 chr5 chr6 chr7 chr8 chr9 chr10 chr11 chr12 chr13 chr14 chr15 chr16 chr17 chr18 chr19 chr21 chr22; phasers whatshap longphase at 30x; DMR call: one haplotype at least 0.2 more methylated over at least 5 CpGs with coverage 3+ per haplotype; replicated = 2+ studies; a DMR's own call judged within 5000 bp; locus gap 1000000; rules M1-1 rate 0.05 (min 20 DMRs, level 0.0125), M1-2 share 0.05, M1-3 under 100 kb at most 0.03 and 1 Mb or more at least 0.1
+  chr3: GIAB trio transmission (PATMAT); 110056 truth-phased variants; 0 DMRs recovered under truth tagging; called whatshap 0, longphase 0
+  chr9: GIAB trio transmission (PATMAT); 63460 truth-phased variants; 3 DMRs recovered under truth tagging; called whatshap 3, longphase 2
+  chr10: GIAB trio transmission (PATMAT); 75235 truth-phased variants; 1 DMRs recovered under truth tagging; called whatshap 1, longphase 1
+  chr14: GIAB trio transmission (PATMAT); 51036 truth-phased variants; 6 DMRs recovered under truth tagging; called whatshap 6, longphase 6
+  chr13: GIAB trio transmission (PATMAT); 52932 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 4, longphase 4
+  chr5: GIAB trio transmission (PATMAT); 96850 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 4, longphase 4
+  chr22: GIAB trio transmission (PATMAT); 18710 truth-phased variants; 1 DMRs recovered under truth tagging; called whatshap 1, longphase 1
+  chr18: GIAB trio transmission (PATMAT); 44719 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 3, longphase 3
+  chr17: GIAB trio transmission (PATMAT); 38082 truth-phased variants; 3 DMRs recovered under truth tagging; called whatshap 2, longphase 2
+  chr16: GIAB trio transmission (PATMAT); 48218 truth-phased variants; 4 DMRs recovered under truth tagging; called whatshap 4, longphase 4

@@ -1280,6 +1280,16 @@ parent carried along WhatsHap's phase blocks from 131 recovered DMRs was
 wrong for 32{,}152 of 198{,}729 variants (16.2 per cent; 3.5 per cent within
 100\,kb of the DMR, 28 per cent beyond 1\,Mb). Certified blocks assigned 586
 variants, none wrong, but the phaser was also right on all 586.
+A registered follow-up (M1, \nolinkurl{docs/design/m1-pofo-distance.md},
+pushed to the public repository before its test data were read) split the
+error by the DMR table's evidence column. On HG002, DMRs reported by two or
+more earlier studies named the wrong parent in 0 of 41 calls and
+single-study DMRs in 15 of 81. On HG001 and HG005 (ONT R10, 30$\times$,
+WhatsHap and LongPhase) the first held, with 1 of 45 and 0 of 42 per phaser,
+and so did the second, with 0.19 to 0.21. The registered distance pattern
+did not: within 100\,kb of a replicated DMR 0 to 3.2 per cent of labels were
+wrong, but beyond 1\,Mb the share was 0.33 on HG002, 0.08 and 0.26 on HG001
+and 0 on HG005, so M1 is not supported by its rule.
 
 \paragraph{Learned scores.} Gradient boosting on 22 read features raised
 WhatsHap's trusted share in \texttt{tandem} at $\beta=10^{-3}$ (from 0 to

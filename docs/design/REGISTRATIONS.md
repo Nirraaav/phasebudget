@@ -27,8 +27,18 @@ commit hashes, so the branch shows the order and content of the notes, not an
 independent timestamp. GitHub's push times for the development repository
 are in `benchmarks/results/runs/2026-10-01_github_push_events.tsv`, also from
 the author's account. M1 (below) is the one test whose registration was
-pushed to this public repository before its test data were read; GitHub
-records public pushes, so its time can be checked by anyone.
+pushed to this public repository before its test data were read. GitHub
+records each push to a public repository with its time, and anyone can list
+them:
+
+```bash
+gh api repos/Nirraaav/phasebudget/activity --jq '.[] | [.timestamp, .activity_type, .after[0:7]] | @tsv'
+```
+
+The M1 registration commit `d8e0cef` was pushed at 2026-12-01 07:02:33 UTC
+(12:32:33 IST); the test runs on the KCDH server started at 12:32:47 IST,
+and the first test read was drawn after that. The test run logs name the
+commit they ran.
 
 To see a note as first committed:
 
@@ -55,6 +65,7 @@ git show <hash>:docs/design/<note>
 | Test 11 | `docs/design/l8-hprc-key-selection.md` | `f76a95a`, 2026-11-24 12:19 | `benchmarks/results/runs/2026-11-24_l8_test.txt` | 2026-11-24 14:19 |
 | Test 12 | `docs/design/l7-na12878-plan.md` | `99fd1b9`, 2026-11-22 20:15 | `benchmarks/results/runs/2026-11-24_l7_score.txt` | 2026-11-24 14:55 |
 | HiFi tool run | `docs/design/tool-run-plan.md` | `71eecff`, 2026-09-30 21:07 | `benchmarks/results/runs/2026-10-01_tool_score.txt` | 2026-10-01 15:18 |
+| M1 | `docs/design/m1-pofo-distance.md` | `d8e0cef` on `main`, pushed 2026-12-01 07:02:33 UTC (GitHub's record) | `benchmarks/results/runs/2026-12-01_m1_test_*.txt` | 2026-12-01 15:40 |
 
 The "output first committed" times are from the development repository.
 Tests 8, 9 and 10 were registered in one commit.

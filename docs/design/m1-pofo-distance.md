@@ -113,3 +113,35 @@ Two operational changes, which do not change what is computed: the DMR reads
 were drawn one region at a time by `benchmarks/m1_draw.py`, because the
 single stream per chromosome of `w2_pofo.draw` kept failing on S3 for these
 flowcells, and each genome's run was retried until it exited cleanly.
+
+## Result (1 December 2026, `2026-12-01_m1_test_hg001_v5.txt`, `2026-12-01_m1_test_hg005_ont.txt`)
+
+M1-1 and M1-2 hold in all four cells; M1-3 fails in three of four. By its
+rule M1 is **not supported**.
+
+| | HG001 WhatsHap | HG001 LongPhase | HG005 WhatsHap | HG005 LongPhase |
+|---|---|---|---|---|
+| M1-1: replicated DMRs naming the wrong parent | 1 of 45, holds | 1 of 45, holds | 0 of 42, holds | 0 of 42, holds |
+| M1-2: single-study DMRs naming the wrong parent | 11 of 58 (0.190), holds | 11 of 58 (0.190), holds | 10 of 49 (0.204), holds | 10 of 48 (0.208), holds |
+| M1-3: replicated-DMR labels wrong under 100 kb | 152 of 6,889 (0.022) | 109 of 6,573 (0.017) | 0 of 4,180 | 134 of 4,167 (0.032) |
+| at 1 Mb or more | 2,658 of 35,117 (0.076) | 8,846 of 33,834 (0.262) | 0 of 13,812 | 0 of 13,764 |
+| M1-3 verdict | fails (far) | holds | fails (far) | fails (near and far) |
+
+What replicated: a DMR's own call. Across the three genomes, replicated DMRs
+named the wrong parent in 1 of 128 calls for each phaser (0 of 41, 1 of 45, 0 of
+42), and single-study DMRs in 36 of 188 for WhatsHap (15 of 81, 11 of 58, 10
+of 49). The evidence column of the DMR table separates reliable from
+unreliable parent calls on genomes it was not chosen on.
+
+What did not replicate: the distance pattern. Near a replicated DMR the
+labels stayed mostly right (0 to 3.2 per cent wrong under 100 kb, against
+the registered 3 per cent; HG005 LongPhase missed it by 0.2 points), but
+the far error was 0.33 on HG002, 0.08 and 0.26 on HG001, and 0 on HG005.
+How often a label far from the DMR is wrong depends on the switch errors in
+that genome's particular blocks, so no fixed distance rule transfers. A
+post hoc reading, not tested: HG005's replicated-DMR blocks hold no switch
+error at all at 30x, and HG001's WhatsHap and LongPhase blocks differ by a
+factor of 3.5 at 1 Mb.
+
+Runs: HG005 at commit `b27f17d`, HG001 at `03826c3` (amendment 1). Failed
+attempts are kept as `*_attempt*.txt`; none reached a scoring line.

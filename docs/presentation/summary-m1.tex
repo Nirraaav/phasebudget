@@ -1,2 +1,40 @@
-\newcommand{\MOneAbstract}{The registered test on two new people is pending.}
-\newcommand{\MOneResults}{\paragraph{Result.} Pending.}
+% M1 test results, from benchmarks/results/runs/2026-12-01_m1_test_hg001_v5.txt and
+% 2026-12-01_m1_test_hg005_ont.txt (lines 93 to 98 of each).
+\newcommand{\MOneAbstract}{On two new people, HG001 and HG005, the registered test
+confirmed the DMR result (replicated DMRs wrong in 1 of 87 calls per phaser,
+single-study DMRs in about a fifth) but not the distance pattern, which varied from
+genome to genome; by its own rule the test is not supported.}
+\newcommand{\MOneResults}{\paragraph{Result.} Two predictions held in all four
+cells and one failed in three, so by its rule M1 is \emph{not supported}
+(Table~\ref{tab:m1test}).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{HG001} & \multicolumn{2}{c}{HG005}\\
+ & WhatsHap & LongPhase & WhatsHap & LongPhase\\
+\midrule
+M1-1 replicated DMRs naming the wrong parent & 1 of 45 & 1 of 45 & 0 of 42 & 0 of 42\\
+M1-2 single-study DMRs naming the wrong parent & 0.190 & 0.190 & 0.204 & 0.208\\
+M1-3 labels wrong under 100\,kb (at most 0.03) & 0.022 & 0.017 & 0.000 & \textbf{0.032}\\
+\phantom{M1-3} labels wrong at 1\,Mb or more (at least 0.10) & \textbf{0.076} & 0.262 & \textbf{0.000} & \textbf{0.000}\\
+\bottomrule
+\end{tabular}
+\caption{M1 on two new people. Bold: a value that fails its rule. M1-1 and
+M1-2 hold in all four cells; M1-3 fails in three.}
+\label{tab:m1test}
+\end{table}
+
+The DMR result replicated: over the three genomes, replicated DMRs named the
+wrong parent in 1 of 128 calls for each phaser, and single-study DMRs in 36
+of 188 for WhatsHap. The distance pattern did not: labels near a replicated
+DMR stayed mostly right (0 to 3.2 per cent wrong under 100\,kb), but the
+share wrong beyond 1\,Mb was 0.33 on HG002, 0.08 and 0.26 on HG001, and 0 on
+HG005. It depends on where the switch errors fall in each genome's blocks,
+so no fixed distance rule transfers.}
+\newcommand{\MOneConclusion}{On two new people the DMR result held (1 of 87 replicated
+calls wrong per phaser) and the distance pattern did not, so the registered test is
+not supported by its rule.}
+\newcommand{\MOneTick}{\ding{51}}

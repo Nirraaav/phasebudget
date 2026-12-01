@@ -79,3 +79,12 @@ sec:whatshap (Section 5.5 Three more random draws)	largest HG002 HiFi cap-3 gap 
 sec:whatshap (Section 5.5 Three more random draws)	smallest HG002 HiFi cap-3 gap and largest cap-3 p (below 0.004)	0.23	benchmarks/results/runs/2026-11-27_seeds_hifi.txt	28	3.57e-03       +0.23 [+0.02, +0.44]
 sec:whatshap (Section 5.5 Three more random draws)	largest HG005 cap-3 gap over new draws	0.65	benchmarks/results/runs/2026-11-27_seeds_hg005.txt	12	+0.65 [+0.42, +0.90]
 sec:whatshap (Section 5.5 Three more random draws)	largest cap-10/15 gap (Nanopore 30x seed 1, cap 10)	0.26	benchmarks/results/runs/2026-11-27_seeds_ont.txt	6	1.73e-06       +0.26 [+0.12, +0.39]
+sec:m1 (Section M1, development)	HG002 replicated DMRs naming the wrong parent, WhatsHap	0 of 41	benchmarks/results/runs/2026-12-01_m1_dev.txt	114	replicated DMRs naming the wrong parent 0 of 41
+sec:m1 (Section M1, development)	HG002 single-study DMRs naming the wrong parent, WhatsHap	15 of 81	benchmarks/results/runs/2026-12-01_m1_dev.txt	115	single-study DMRs naming the wrong parent 15 of 81
+sec:m1 (Section M1, development)	HG002 replicated-DMR labels wrong at 1 Mb or more, WhatsHap	0.325	benchmarks/results/runs/2026-12-01_m1_dev.txt	116	at 1 Mb or more 13616/41867 (0.3252
+sec:m1 (Section M1, test)	HG001 replicated DMRs naming the wrong parent, WhatsHap	1 of 45	benchmarks/results/runs/2026-12-01_m1_test_hg001_v5.txt	93	replicated DMRs naming the wrong parent 1 of 45
+sec:m1 (Section M1, test)	HG001 single-study DMRs naming the wrong parent, WhatsHap	0.190	benchmarks/results/runs/2026-12-01_m1_test_hg001_v5.txt	94	single-study DMRs naming the wrong parent 11 of 58 (0.190)
+sec:m1 (Section M1, test)	HG001 WhatsHap replicated-DMR labels wrong at 1 Mb or more (fails)	0.076	benchmarks/results/runs/2026-12-01_m1_test_hg001_v5.txt	95	at 1 Mb or more 2658/35117 (0.0757
+sec:m1 (Section M1, test)	HG005 replicated DMRs naming the wrong parent, WhatsHap	0 of 42	benchmarks/results/runs/2026-12-01_m1_test_hg005_ont.txt	93	replicated DMRs naming the wrong parent 0 of 42
+sec:m1 (Section M1, test)	HG005 single-study DMRs naming the wrong parent, WhatsHap	0.204	benchmarks/results/runs/2026-12-01_m1_test_hg005_ont.txt	94	single-study DMRs naming the wrong parent 10 of 49 (0.204)
+sec:m1 (Section M1, test)	HG005 LongPhase replicated-DMR labels wrong under 100 kb (fails)	0.032	benchmarks/results/runs/2026-12-01_m1_test_hg005_ont.txt	73	under 100 kb 134/4167 (0.0322

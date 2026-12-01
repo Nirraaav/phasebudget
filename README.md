@@ -28,7 +28,7 @@ the data had been seen.
 | | Segmental duplications need about 2,995 labelled 100 kb stretches per batch at beta = 1e-3 (proved); one genome has about 2,900. Pooling six genomes and trusting a link only when an assembly agrees held on three new people. | proved; registered (Tests 7, 12) |
 | | Every one of 37 certificate tests that broke had test links outside the population its calibration labels came from (or a new sequencing batch). | post hoc; then registered (Test 11) |
 | Q3. What do phase errors do to a second omic layer? | Nanopore reads carry 5mC as well as letters, so imprinted DMRs name each phased copy's parent. On HG002, DMRs reported by two or more earlier studies named the right parent 41 of 41 times; single-study DMRs were wrong 15 of 81 times. Labels from replicated DMRs were wrong for 0 to 1 per cent of variants within 100 kb and for a third beyond 1 Mb. | development (`2026-12-01_m1_dev.txt`) |
-| | Registered test M1 (three predictions, `docs/design/m1-pofo-distance.md`) on two new people, HG001 and HG005: running; the result will be added when scored. | registered, pushed here before the test data were read |
+| | On two new people (HG001, HG005) the DMR result held: replicated DMRs named the wrong parent 1 of 45 and 0 of 42 times per phaser; single-study DMRs 19 to 21 per cent. The registered distance pattern did not: beyond 1 Mb the wrong share was 0.08 to 0.26 on HG001 and 0 on HG005, so M1 is **not supported** by its rule. | registered (M1), pushed here before the test data were read; `2026-12-01_m1_test_*.txt` |
 
 Tests that failed by their own rules are in the record: see the appendix
 report's "Ideas that did not work" and the paper's "Other directions tested".
@@ -171,6 +171,10 @@ each on a 96-core server; one hifiasm assembly took up to 67 hours.
   HG005 is the unrelated test genome and has no indel truth. Truth sets have
   their own errors, and outside benchmark regions some counted errors may be
   the truth's.
+- M1's distance prediction failed on two new people: how often a parent
+  label far from its DMR is wrong depends on that genome's phase blocks.
+  Only the DMR-level result (replicated DMRs name the right parent) is
+  claimed.
 - No claim depends on a negative claim about the literature
   (`docs/literature/02-novelty-gate.md`).
 

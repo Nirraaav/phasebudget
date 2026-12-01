@@ -294,11 +294,14 @@ of the 4 (person, phaser) cells.
 \MOneResults
 
 \paragraph{What this means for multi-omics.} A per-copy result in a second
-layer is only as good as the per-copy assignment under it. Here the larger
-error near the DMR came from the methylome side (which DMRs are truly
-imprinted in a person), and the larger error far away came from the phase.
-Both can be measured, and both have a simple guard: use replicated DMRs, and
-report labels with their distance from the DMR.
+layer is only as good as the per-copy assignment under it. Near the DMR the
+error came from the methylome side (which DMRs are truly imprinted in a
+person), and the list's own evidence column guards against it on new people.
+Far from the DMR the error came from the phase, and its size changed from
+genome to genome, so a label far from its DMR needs an error statement
+about that genome's own phase. Q2's certificates give one per link, but a
+chain of certified links rarely reaches 1\,Mb (round 4 found such chains
+too short to help), so long-range parent of origin is still open.
 
 \section{Limits}
 
@@ -312,9 +315,10 @@ report labels with their distance from the DMR.
 \item The assembly rule needs HiFi reads at full depth and an assembly per
   person. NA12877 and NA12878 are related to calibration people; HG005, the
   unrelated test person, has no indel answer key.
-\item M1's distance statement is about shares of variants, not a
-  certificate: one switch error flips every label beyond it, so labels in a
-  block are not independent. M1 used one DMR list and one Nanopore release.
+\item M1's distance prediction failed on two new people, and it was a
+  statement about shares of variants, not a certificate: one switch error
+  flips every label beyond it, so labels in a block are not independent. M1
+  used one DMR list and one Nanopore release.
 \item The registration times of Tests 1 to 12 are the author's git record
   (the ledger shows order and content, not an independent timestamp); M1's is
   on GitHub's public record.
