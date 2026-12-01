@@ -1,0 +1,11 @@
+WhatsHap read-selection check: whatshap 2.8, commit 5e3af1a, instances 300 (variants 30-79, coverage 6-15, span 3-8, gap rate 0-0.2, error 0.1, quality spread 2.0, seeds 0-299), caps 1 2 3 4 6, weight scale 10
+
+cap  pairs  port = WhatsHap  paper = WhatsHap
+  1    300              300               172
+  2    300              300                 0
+  3    300              300                 2
+  4    300              300                 1
+  6    300              300                 3
+all   1500             1500               178
+
+port = WhatsHap on 1500 of 1500 pairs; published procedure = WhatsHap on 178 of 1500

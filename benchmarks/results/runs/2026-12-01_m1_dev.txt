@@ -1,0 +1,119 @@
+M1 dev: platform cal_v5, commit a1a3654, chromosomes chr1 chr2 chr3 chr4 chr5 chr6 chr7 chr8 chr9 chr10 chr11 chr12 chr13 chr14 chr15 chr16 chr17 chr18 chr19 chr21 chr22; phasers whatshap longphase at 30x; DMR call: one haplotype at least 0.2 more methylated over at least 5 CpGs with coverage 3+ per haplotype; replicated = 2+ studies; a DMR's own call judged within 5000 bp; locus gap 1000000; rules M1-1 rate 0.05 (min 20 DMRs, level 0.0125), M1-2 share 0.05, M1-3 under 100 kb at most 0.03 and 1 Mb or more at least 0.1
+chr8: v5.0q against trio transmission, 93916 of 93916 sites agree (kept); 142688 truth-phased variants
+chr7: v5.0q against trio transmission, 93992 of 93992 sites agree (kept); 153969 truth-phased variants
+chr6: v5.0q against trio transmission, 109089 of 109089 sites agree (kept); 172692 truth-phased variants
+chr5: v5.0q against trio transmission, 113866 of 113866 sites agree (kept); 183348 truth-phased variants
+chr4: v5.0q against trio transmission, 123804 of 123804 sites agree (kept); 192179 truth-phased variants
+chr3: v5.0q against trio transmission, 121082 of 121082 sites agree (kept); 189976 truth-phased variants
+chr2: v5.0q against trio transmission, 132484 of 132484 sites agree (kept); 207302 truth-phased variants
+chr1: v5.0q against trio transmission, 131222 of 131223 sites agree (kept); 206253 truth-phased variants
+  chr8: v5.0q oriented by trio transmission; 142688 truth-phased variants; 9 DMRs recovered under truth tagging; called whatshap 9, longphase 9
+  chr5: v5.0q oriented by trio transmission; 183348 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 2, longphase 2
+  chr6: v5.0q oriented by trio transmission; 172692 truth-phased variants; 5 DMRs recovered under truth tagging; called whatshap 5, longphase 5
+  chr3: v5.0q oriented by trio transmission; 189976 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 3, longphase 3
+  chr4: v5.0q oriented by trio transmission; 192179 truth-phased variants; 6 DMRs recovered under truth tagging; called whatshap 7, longphase 7
+  chr7: v5.0q oriented by trio transmission; 153969 truth-phased variants; 10 DMRs recovered under truth tagging; called whatshap 11, longphase 11
+  chr2: v5.0q oriented by trio transmission; 207302 truth-phased variants; 6 DMRs recovered under truth tagging; called whatshap 7, longphase 7
+chr9: v5.0q against trio transmission, 75441 of 75441 sites agree (kept); 114828 truth-phased variants
+  chr1: v5.0q oriented by trio transmission; 206253 truth-phased variants; 5 DMRs recovered under truth tagging; called whatshap 7, longphase 7
+chr14: v5.0q against trio transmission, 53817 of 53817 sites agree (kept); 87508 truth-phased variants
+chr11: v5.0q against trio transmission, 78557 of 78557 sites agree (kept); 126619 truth-phased variants
+chr10: v5.0q against trio transmission, 84834 of 84834 sites agree (kept); 135219 truth-phased variants
+chr15: v5.0q against trio transmission, 48312 of 48312 sites agree (kept); 78943 truth-phased variants
+chr13: v5.0q against trio transmission, 64757 of 64758 sites agree (kept); 97861 truth-phased variants
+chr12: v5.0q against trio transmission, 81946 of 81946 sites agree (kept); 132430 truth-phased variants
+  chr9: v5.0q oriented by trio transmission; 114828 truth-phased variants; 1 DMRs recovered under truth tagging; called whatshap 1, longphase 1
+chr16: v5.0q against trio transmission, 50807 of 50807 sites agree (kept); 81713 truth-phased variants
+  chr14: v5.0q oriented by trio transmission; 87508 truth-phased variants; 5 DMRs recovered under truth tagging; called whatshap 5, longphase 5
+  chr13: v5.0q oriented by trio transmission; 97861 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 3, longphase 2
+chr17: v5.0q against trio transmission, 40960 of 40960 sites agree (kept); 69504 truth-phased variants
+  chr10: v5.0q oriented by trio transmission; 135219 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 4, longphase 4
+  chr16: v5.0q oriented by trio transmission; 81713 truth-phased variants; 6 DMRs recovered under truth tagging; called whatshap 7, longphase 7
+  chr11: v5.0q oriented by trio transmission; 126619 truth-phased variants; 7 DMRs recovered under truth tagging; called whatshap 8, longphase 8
+  chr12: v5.0q oriented by trio transmission; 132430 truth-phased variants; 1 DMRs recovered under truth tagging; called whatshap 3, longphase 3
+chr18: v5.0q against trio transmission, 46350 of 46350 sites agree (kept); 72351 truth-phased variants
+chr21: v5.0q against trio transmission, 21350 of 21350 sites agree (kept); 35958 truth-phased variants
+chr19: v5.0q against trio transmission, 38404 of 38404 sites agree (kept); 68717 truth-phased variants
+  chr17: v5.0q oriented by trio transmission; 69504 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 3, longphase 3
+chr22: v5.0q against trio transmission, 20519 of 20519 sites agree (kept); 35258 truth-phased variants
+  chr22: v5.0q oriented by trio transmission; 35258 truth-phased variants; 1 DMRs recovered under truth tagging; called whatshap 2, longphase 2
+  chr18: v5.0q oriented by trio transmission; 72351 truth-phased variants; 3 DMRs recovered under truth tagging; called whatshap 4, longphase 4
+  chr21: v5.0q oriented by trio transmission; 35958 truth-phased variants; 3 DMRs recovered under truth tagging; called whatshap 3, longphase 3
+  chr19: v5.0q oriented by trio transmission; 68717 truth-phased variants; 10 DMRs recovered under truth tagging; called whatshap 11, longphase 11
+  chr15: v5.0q oriented by trio transmission; 78943 truth-phased variants; 34 DMRs recovered under truth tagging; called whatshap 34, longphase 34
+
+whatshap, replicated DMRs: 41 called and judged, 0 name the wrong parent; 90487 labelled variants, 32 loci
+    distance    loci  wrong  share   variants  wrong variants
+         1 kb     22      0  0.000         79        0 (0.00e+00)
+         2 kb     24      0  0.000        168        0 (0.00e+00)
+         5 kb     27      4  0.148        483        7 (1.45e-02)
+        10 kb     31      6  0.194        907       11 (1.21e-02)
+        20 kb     31     12  0.387       1789       19 (1.06e-02)
+        50 kb     32     22  0.688       4110       43 (1.05e-02)
+       100 kb     32     28  0.875       8400       86 (1.02e-02)
+       200 kb     32     31  0.969      15512      186 (1.20e-02)
+       500 kb     32     31  0.969      30283      322 (1.06e-02)
+      1000 kb     32     31  0.969      48620     1323 (2.72e-02)
+      2000 kb     32     31  0.969      69946     5136 (7.34e-02)
+      5000 kb     32     31  0.969      88617    13397 (1.51e-01)
+        block     32     31  0.969      90487    14939 (1.65e-01)
+    by distance: under 100 kb 86/8400 (0.0102); 100 kb to 1 Mb 1237/40220 (0.0308); 1 Mb or more 13616/41867 (0.3252)
+
+whatshap, single-study DMRs: 81 called and judged, 15 name the wrong parent; 168254 labelled variants, 59 loci
+    distance    loci  wrong  share   variants  wrong variants
+         1 kb     42     14  0.333        220       48 (2.18e-01)
+         2 kb     48     17  0.354        371       89 (2.40e-01)
+         5 kb     55     22  0.400        952      214 (2.25e-01)
+        10 kb     59     33  0.559       1867      455 (2.44e-01)
+        20 kb     59     38  0.644       3599      849 (2.36e-01)
+        50 kb     59     48  0.814       8512     2013 (2.36e-01)
+       100 kb     59     55  0.932      15253     3897 (2.55e-01)
+       200 kb     59     58  0.983      27113     7083 (2.61e-01)
+       500 kb     59     59  1.000      55094    15931 (2.89e-01)
+      1000 kb     59     59  1.000      92663    27729 (2.99e-01)
+      2000 kb     59     59  1.000     133543    42177 (3.16e-01)
+      5000 kb     59     59  1.000     159219    54687 (3.43e-01)
+        block     59     59  1.000     168254    56164 (3.34e-01)
+    by distance: under 100 kb 3897/15253 (0.2555); 100 kb to 1 Mb 23832/77410 (0.3079); 1 Mb or more 28435/75591 (0.3762)
+
+longphase, replicated DMRs: 41 called and judged, 0 name the wrong parent; 84519 labelled variants, 32 loci
+    distance    loci  wrong  share   variants  wrong variants
+         1 kb     22      0  0.000         74        0 (0.00e+00)
+         2 kb     24      0  0.000        160        0 (0.00e+00)
+         5 kb     27      0  0.000        450        0 (0.00e+00)
+        10 kb     31      0  0.000        844        0 (0.00e+00)
+        20 kb     31      0  0.000       1665        0 (0.00e+00)
+        50 kb     32      0  0.000       3826        0 (0.00e+00)
+       100 kb     32      0  0.000       7857        0 (0.00e+00)
+       200 kb     32      3  0.094      14507        5 (3.45e-04)
+       500 kb     32      6  0.188      28214      213 (7.55e-03)
+      1000 kb     32     11  0.344      45291     1305 (2.88e-02)
+      2000 kb     32     15  0.469      65088     5489 (8.43e-02)
+      5000 kb     32     16  0.500      82770    13860 (1.67e-01)
+        block     32     16  0.500      84519    14340 (1.70e-01)
+    by distance: under 100 kb 0/7857 (0.0000); 100 kb to 1 Mb 1305/37434 (0.0349); 1 Mb or more 13035/39228 (0.3323)
+
+longphase, single-study DMRs: 80 called and judged, 15 name the wrong parent; 154580 labelled variants, 58 loci
+    distance    loci  wrong  share   variants  wrong variants
+         1 kb     41     12  0.293        213       45 (2.11e-01)
+         2 kb     47     14  0.298        352       83 (2.36e-01)
+         5 kb     54     15  0.278        894      191 (2.14e-01)
+        10 kb     58     16  0.276       1703      380 (2.23e-01)
+        20 kb     58     17  0.293       3277      715 (2.18e-01)
+        50 kb     58     18  0.310       7756     1709 (2.20e-01)
+       100 kb     58     18  0.310      13732     3214 (2.34e-01)
+       200 kb     58     20  0.345      24443     5534 (2.26e-01)
+       500 kb     58     24  0.414      50057    12202 (2.44e-01)
+      1000 kb     58     28  0.483      84069    21012 (2.50e-01)
+      2000 kb     58     33  0.569     122082    32822 (2.69e-01)
+      5000 kb     58     35  0.603     146220    40626 (2.78e-01)
+        block     58     35  0.603     154580    47698 (3.09e-01)
+    by distance: under 100 kb 3214/13732 (0.2341); 100 kb to 1 Mb 17798/70337 (0.2530); 1 Mb or more 26686/70511 (0.3785)
+
+development (in sample), cal_v5:
+  M1-1 whatshap: holds; replicated DMRs naming the wrong parent 0 of 41, p 1 against rate 0.05 at level 0.0125, at least 20 DMRs needed
+  M1-2 whatshap: holds; single-study DMRs naming the wrong parent 15 of 81 (0.185), needs 0.05 or more
+  M1-3 whatshap: holds; replicated-DMR labels wrong under 100 kb 86/8400 (0.0102, needs at most 0.03), at 1 Mb or more 13616/41867 (0.3252, needs at least 0.1)
+  M1-1 longphase: holds; replicated DMRs naming the wrong parent 0 of 41, p 1 against rate 0.05 at level 0.0125, at least 20 DMRs needed
+  M1-2 longphase: holds; single-study DMRs naming the wrong parent 15 of 80 (0.188), needs 0.05 or more
+  M1-3 longphase: holds; replicated-DMR labels wrong under 100 kb 0/7857 (0.0000, needs at most 0.03), at 1 Mb or more 13035/39228 (0.3323, needs at least 0.1)

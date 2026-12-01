@@ -1,0 +1,81 @@
+M1 dev: platform cal_v5, commit 5e3af1a, chromosomes chr1 chr2 chr3 chr4 chr5 chr6 chr7 chr8 chr9 chr10 chr11 chr12 chr13 chr14 chr15 chr16 chr17 chr18 chr19 chr21 chr22; phasers whatshap longphase at 30x; DMR call: one haplotype at least 0.2 more methylated over at least 5 CpGs with coverage 3+ per haplotype; locus gap 1000000; distances 1 kb 2 kb 5 kb 10 kb 20 kb 50 kb 100 kb 200 kb 500 kb 1000 kb 2000 kb 5000 kb block; betas (0.05, 0.1); delta 0.05
+chr8: v5.0q against trio transmission, 93916 of 93916 sites agree (kept); 142688 truth-phased variants
+chr7: v5.0q against trio transmission, 93992 of 93992 sites agree (kept); 153969 truth-phased variants
+chr6: v5.0q against trio transmission, 109089 of 109089 sites agree (kept); 172692 truth-phased variants
+chr4: v5.0q against trio transmission, 123804 of 123804 sites agree (kept); 192179 truth-phased variants
+chr5: v5.0q against trio transmission, 113866 of 113866 sites agree (kept); 183348 truth-phased variants
+chr3: v5.0q against trio transmission, 121082 of 121082 sites agree (kept); 189976 truth-phased variants
+chr2: v5.0q against trio transmission, 132484 of 132484 sites agree (kept); 207302 truth-phased variants
+chr1: v5.0q against trio transmission, 131222 of 131223 sites agree (kept); 206253 truth-phased variants
+  chr8: v5.0q oriented by trio transmission; 142688 truth-phased variants; 9 DMRs recovered under truth tagging; called whatshap 9, longphase 9
+chr9: v5.0q against trio transmission, 75441 of 75441 sites agree (kept); 114828 truth-phased variants
+  chr7: v5.0q oriented by trio transmission; 153969 truth-phased variants; 10 DMRs recovered under truth tagging; called whatshap 11, longphase 11
+chr10: v5.0q against trio transmission, 84834 of 84834 sites agree (kept); 135219 truth-phased variants
+  chr6: v5.0q oriented by trio transmission; 172692 truth-phased variants; 5 DMRs recovered under truth tagging; called whatshap 5, longphase 5
+chr11: v5.0q against trio transmission, 78557 of 78557 sites agree (kept); 126619 truth-phased variants
+  chr5: v5.0q oriented by trio transmission; 183348 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 2, longphase 2
+chr12: v5.0q against trio transmission, 81946 of 81946 sites agree (kept); 132430 truth-phased variants
+  chr4: v5.0q oriented by trio transmission; 192179 truth-phased variants; 6 DMRs recovered under truth tagging; called whatshap 7, longphase 7
+chr13: v5.0q against trio transmission, 64757 of 64758 sites agree (kept); 97861 truth-phased variants
+  chr3: v5.0q oriented by trio transmission; 189976 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 3, longphase 3
+chr14: v5.0q against trio transmission, 53817 of 53817 sites agree (kept); 87508 truth-phased variants
+  chr1: v5.0q oriented by trio transmission; 206253 truth-phased variants; 5 DMRs recovered under truth tagging; called whatshap 7, longphase 7
+chr15: v5.0q against trio transmission, 48312 of 48312 sites agree (kept); 78943 truth-phased variants
+  chr2: v5.0q oriented by trio transmission; 207302 truth-phased variants; 6 DMRs recovered under truth tagging; called whatshap 7, longphase 7
+chr16: v5.0q against trio transmission, 50807 of 50807 sites agree (kept); 81713 truth-phased variants
+  chr9: v5.0q oriented by trio transmission; 114828 truth-phased variants; 1 DMRs recovered under truth tagging; called whatshap 1, longphase 1
+chr17: v5.0q against trio transmission, 40960 of 40960 sites agree (kept); 69504 truth-phased variants
+  chr10: v5.0q oriented by trio transmission; 135219 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 4, longphase 4
+chr18: v5.0q against trio transmission, 46350 of 46350 sites agree (kept); 72351 truth-phased variants
+  chr11: v5.0q oriented by trio transmission; 126619 truth-phased variants; 7 DMRs recovered under truth tagging; called whatshap 8, longphase 8
+chr19: v5.0q against trio transmission, 38404 of 38404 sites agree (kept); 68717 truth-phased variants
+  chr14: v5.0q oriented by trio transmission; 87508 truth-phased variants; 5 DMRs recovered under truth tagging; called whatshap 5, longphase 5
+chr21: v5.0q against trio transmission, 21350 of 21350 sites agree (kept); 35958 truth-phased variants
+  chr13: v5.0q oriented by trio transmission; 97861 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 3, longphase 2
+chr22: v5.0q against trio transmission, 20519 of 20519 sites agree (kept); 35258 truth-phased variants
+  chr12: v5.0q oriented by trio transmission; 132430 truth-phased variants; 1 DMRs recovered under truth tagging; called whatshap 3, longphase 3
+  chr17: v5.0q oriented by trio transmission; 69504 truth-phased variants; 2 DMRs recovered under truth tagging; called whatshap 3, longphase 3
+  chr16: v5.0q oriented by trio transmission; 81713 truth-phased variants; 6 DMRs recovered under truth tagging; called whatshap 7, longphase 7
+  chr18: v5.0q oriented by trio transmission; 72351 truth-phased variants; 3 DMRs recovered under truth tagging; called whatshap 4, longphase 4
+  chr21: v5.0q oriented by trio transmission; 35958 truth-phased variants; 3 DMRs recovered under truth tagging; called whatshap 3, longphase 3
+  chr22: v5.0q oriented by trio transmission; 35258 truth-phased variants; 1 DMRs recovered under truth tagging; called whatshap 2, longphase 2
+  chr15: v5.0q oriented by trio transmission; 78943 truth-phased variants; 34 DMRs recovered under truth tagging; called whatshap 34, longphase 34
+  chr19: v5.0q oriented by trio transmission; 68717 truth-phased variants; 10 DMRs recovered under truth tagging; called whatshap 11, longphase 11
+
+whatshap: 228113 labelled variants, 86 loci with a called DMR
+    distance    loci  wrong  share   variants  wrong variants
+         1 kb     60     14  0.233        299       48 (1.61e-01)
+         2 kb     68     17  0.250        539       89 (1.65e-01)
+         5 kb     78     26  0.333       1421      221 (1.56e-01)
+        10 kb     85     38  0.447       2720      466 (1.71e-01)
+        20 kb     85     49  0.576       5201      867 (1.67e-01)
+        50 kb     86     68  0.791      12133     2052 (1.69e-01)
+       100 kb     86     79  0.919      22299     3967 (1.78e-01)
+       200 kb     86     84  0.977      39807     7236 (1.82e-01)
+       500 kb     86     85  0.988      80362    16200 (2.02e-01)
+      1000 kb     86     85  0.988     133856    28533 (2.13e-01)
+      2000 kb     86     85  0.988     188832    44718 (2.37e-01)
+      5000 kb     86     85  0.988     218787    57216 (2.62e-01)
+        block     86     85  0.988     228113    58674 (2.57e-01)
+  beta 0.05: d* = none; labelled variants within d* 0 of 228113 (0.000)
+  beta 0.1: d* = none; labelled variants within d* 0 of 228113 (0.000)
+
+longphase: 210261 labelled variants, 85 loci with a called DMR
+    distance    loci  wrong  share   variants  wrong variants
+         1 kb     59     12  0.203        287       45 (1.57e-01)
+         2 kb     67     14  0.209        512       83 (1.62e-01)
+         5 kb     77     15  0.195       1330      191 (1.44e-01)
+        10 kb     84     16  0.190       2499      380 (1.52e-01)
+        20 kb     84     17  0.202       4771      715 (1.50e-01)
+        50 kb     85     18  0.212      11130     1709 (1.54e-01)
+       100 kb     85     18  0.212      20344     3214 (1.58e-01)
+       200 kb     85     23  0.271      36333     5539 (1.52e-01)
+       500 kb     85     29  0.341      73622    12410 (1.69e-01)
+      1000 kb     85     38  0.447     122443    22310 (1.82e-01)
+      2000 kb     85     47  0.553     173492    38288 (2.21e-01)
+      5000 kb     85     49  0.576     201632    50897 (2.52e-01)
+        block     85     49  0.576     210261    58257 (2.77e-01)
+  beta 0.05: d* = none; labelled variants within d* 0 of 210261 (0.000)
+  beta 0.1: d* = none; labelled variants within d* 0 of 210261 (0.000)
+
+{"commit": "5e3af1a", "delta": 0.05, "grid": ["1000.0", "2000.0", "5000.0", "10000.0", "20000.0", "50000.0", "100000.0", "200000.0", "500000.0", "1000000.0", "2000000.0", "5000000.0", "inf"], "d_star": {"whatshap": {"0.05": null, "0.1": null}, "longphase": {"0.05": null, "0.1": null}}}
