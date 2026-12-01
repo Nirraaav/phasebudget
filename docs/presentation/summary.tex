@@ -1,0 +1,336 @@
+% DH607 project report, short version (main report). The 36-page report.tex is
+% the appendix: primer, every test, every failed idea, glossary.
+% Every number here is in report.tex, docs/submission/paper.tex or a run file
+% named in the text. Build: latexmk -pdf summary.tex
+\documentclass[11pt]{article}
+
+\newcommand{\myname}{Nirav Bhattad}
+\newcommand{\myrollnumber}{23B3307}
+\newcommand{\topicname}{PhaseBudget: which reads to keep, when to trust a phase, and what it means for a second omic layer}
+
+\usepackage{nirav}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs,makecell}
+\lhead{\fontfamily{lmss}\selectfont PhaseBudget, DH607 report}
+
+\setlist[enumerate]{itemsep=0.3mm, topsep=0.5mm, leftmargin=*}
+\setlist[itemize]{itemsep=0.3mm, topsep=0.5mm, leftmargin=*}
+\newcommand{\code}[1]{\texttt{#1}}
+\definecolor{keep}{HTML}{1F77B4}
+\definecolor{good}{HTML}{2CA02C}
+\definecolor{bad}{HTML}{D62728}
+\tikzset{
+  box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,
+    inner sep=3pt,fill=gray!6,minimum height=7mm},
+  hl/.style={box,fill=orange!15,draw=orange!80!black,thick},
+  arr/.style={-{Stealth},thick},
+}
+
+% M1 test results, filled from benchmarks/results/runs/2026-12-01_m1_test_*.txt
+\input{summary-m1.tex}
+
+\begin{document}
+
+\thispagestyle{empty}
+\titleBC
+
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\setlength{\parskip}{4pt}
+\centerline{DH607 course project report, IIT Bombay, December 2026}\smallskip
+
+\noindent\textbf{In one paragraph.} Every person carries two copies of each
+chromosome. \emph{Phasing} says which DNA letters sit on the same copy, and
+every per-copy analysis in other omic layers (allele-specific expression,
+allele-specific methylation, parent of origin) is built on it. I asked three
+questions about long-read phasing and tested each answer on people the
+method had not seen. (1) Which reads should an exact phaser keep? WhatsHap's
+shipped greedy rule keeps 93 to 96 per cent of the best possible read
+weight; the best choice cut errors by 42 per cent when only 3 reads are kept
+and changed nothing detectable at the default of 15. (2) When can a phased
+link be trusted? One cutoff per region type, chosen by Learn then Test, kept
+its stated error rate in 582 of 582 easy-region test cells while trusting
+over 99.5 per cent of links; repeated regions need pooled data and an
+agreeing assembly. (3) What does phasing do to a second omic layer? Nanopore
+reads carry methylation as well as letters, so imprinted regions name each
+copy's parent and the phase carries that name along the chromosome. On
+HG002, DMRs reported by two or more earlier studies named the right parent
+41 of 41 times, single-study DMRs were wrong 15 of 81 times, and labels were
+right for 99 to 100 per cent of variants within 100\,kb but wrong for a third
+beyond 1\,Mb. \MOneAbstract
+
+\smallskip
+\noindent\textbf{Where things are.} Code, tests and every run file:
+\code{github.com/Nirraaav/phasebudget}. This report is the main text; the
+36-page \code{report.pdf} is the appendix with a primer for readers new to
+biology, every test, and every idea that failed. The table
+\code{docs/presentation/numbers.tsv} links the main numbers to the run file
+and line they come from, and \code{docs/design/REGISTRATIONS.md} dates each
+registered test.
+\end{minipage}
+\end{center}
+
+\section{The problem}
+
+A sequencer reads millions of pieces of DNA. A long read (10{,}000 letters or
+more) covers several of the positions where a person's two copies differ, and
+since each read comes from one copy, the letters on it belong together.
+Phasing combines these reads into the two copies of each chromosome
+(Figure~\ref{fig:pipe}). A phased genome is the base layer for per-copy
+analyses in other omics: RNA reads split by copy give allele-specific
+expression, methylation split by copy gives imprinting and parent of
+origin, and in diagnosis two harmful variants in one gene mean a healthy
+carrier on the same copy and an affected child on different copies. An error
+in the phase becomes an error in every layer built on it.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm]
+  \node[box] (reads) {long reads\\(letters + 5mC)};
+  \node[hl,right=of reads] (sel) {keep at most $c$\\reads per site};
+  \node[box,right=of sel] (dp) {exact\\phaser};
+  \node[hl,right=of dp] (trust) {trust or\\not sure};
+  \node[hl,right=of trust] (omic) {second layer:\\parent of origin};
+  \draw[arr] (reads)--(sel); \draw[arr] (sel)--(dp); \draw[arr] (dp)--(trust);
+  \draw[arr] (trust)--(omic);
+  \node[font=\scriptsize\bfseries,above=1mm of sel] {Q1};
+  \node[font=\scriptsize\bfseries,above=1mm of trust] {Q2};
+  \node[font=\scriptsize\bfseries,above=1mm of omic] {Q3};
+\end{tikzpicture}
+\caption{The three questions, at the three orange steps of a phasing
+pipeline.}
+\label{fig:pipe}
+\end{figure}
+
+\paragraph{Data.} All data are public: 48 people, namely the Genome in a
+Bottle references HG001 (NA12878), HG002 and HG005, six relatives of HG001
+from a four-generation family (Platinum Pedigree), and 39 Human Pangenome
+genomes of African, admixed American and East Asian ancestry, with PacBio
+HiFi and Oxford Nanopore reads at 10 to 30-fold. Each person's phase is
+scored against an answer key: a near-perfect assembly (HG002), the family
+(HG001 and relatives), the parents (HG005), or the person's own assembly
+checked against the parents (Human Pangenome). All runs were on the KCDH
+server.
+
+\paragraph{How claims were tested.} A \emph{registered} test has its data,
+thresholds and pass rule committed in \code{docs/design/} before the test
+people's results were computed; the method is tuned on some people and
+checked, unchanged, on others. Thirteen tests were registered before
+December, and M1 (Section~\ref{sec:m1}) is the fourteenth; the ledger
+(\code{docs/design/REGISTRATIONS.md}) lists, for each, when its rule and its
+result were first committed. Results on data that had been seen are labelled
+\emph{development}.
+
+\section{Q1: which reads to keep}
+
+WhatsHap solves the phasing objective exactly, but its run time grows
+exponentially in the number of reads over a position, so it first cuts
+coverage to a cap $c$ (default 15) with a greedy rule.
+
+\paragraph{The best choice is a min-cost flow.} Choosing reads of maximum
+total weight with at most $c$ over each position is an interval selection
+problem with an integral linear program, solved exactly by a min-cost flow
+(proof in the paper, \code{docs/design/selection-integrality.md}).
+
+\paragraph{WhatsHap ships a different rule from its paper.} I ported the
+shipped selector line by line. On 300 simulated instances at 5 caps, the
+port chose WhatsHap 2.8's own reads in 1{,}500 of 1{,}500 cases and the
+published procedure in 178 (\code{2026-12-01\_whatshap\_check.txt}). At cap
+15 the shipped rule keeps 0.933 (HG002 HiFi), 0.963 (HG002 Nanopore) and 0.934
+(HG005 HiFi) of the best read weight.
+
+\paragraph{Does the best choice give fewer errors?} I put the flow inside
+\code{whatshap phase} and compared it with the stock tool on HG002 Nanopore
+over 21 chromosomes (registered, Test~1). Only links wrong in one run and
+right in the other count, and a sign test decides (Figure~\ref{fig:cap}).
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.40\textwidth}
+\begin{tikzpicture}
+\begin{axis}[ybar,width=6.6cm,height=4.6cm,bar width=10pt,
+  symbolic x coords={cap 3,cap 5,cap 15},xtick=data,ymin=0,ymax=6.2,
+  ylabel={wrong links per 10{,}000},enlarge x limits=0.25,
+  legend style={font=\scriptsize,draw=none,at={(0.5,1.03)},anchor=south,legend columns=2},
+  tick label style={font=\scriptsize},label style={font=\scriptsize}]
+\addplot[fill=gray!50,draw=gray] coordinates {(cap 3,5.204) (cap 5,1.215) (cap 15,0.310)};
+\addplot[fill=keep!70,draw=keep] coordinates {(cap 3,3.029) (cap 5,0.947) (cap 15,0.346)};
+\legend{stock greedy, best choice}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.57\textwidth}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \makecell{per 10{,}000\\stock / best} & \makecell{wrong only\\stock / best} & $p$ & \makecell{N50 (kb)\\stock / best}\\
+\midrule
+cap 3 & 5.20 / 3.03 & 888 / 485 & $8.4\times10^{-28}$ & 658 / 442\\
+cap 5 & 1.22 / 0.95 & 177 / 136 & 0.024 & \\
+cap 15 & 0.31 / 0.35 & 16 / 25 & 0.21 & \\
+\bottomrule
+\end{tabular}
+
+\smallskip\footnotesize Level $0.05/3$. Block N50 is half of the phased
+sequence in blocks at least this long.
+\end{minipage}
+\caption{Test 1, HG002 Nanopore. The best choice removes 42 per cent of
+errors at cap 3 but shortens blocks; at the default cap 15 the stock rule is
+as good.}
+\label{fig:cap}
+\end{figure}
+
+The gain at cap 3 has a cost: block N50 fell from 658 to 442\,kb, because the
+flow favours heavy reads over reads that join distant sites. On HiFi no cap
+reached significance. When the lower-depth subsamples were redrawn with
+three new seeds, the best choice made fewer errors at cap 3 in 21 of 21 new
+draws; at caps 10 and 15, 3 of 42 comparisons reached $p<0.05$ and two of
+those favoured the greedy rule.
+
+\paragraph{Why only at cap 3.} The reads over a link vote, each wrong with
+some probability $q$. A majority of 15 is rarely wrong, and swapping one
+voter rarely changes it; a majority of 3 often flips on one voter. So the
+read choice matters only when very few reads are kept. Changing the phaser
+mattered more than changing the reads: on HG002 HiFi at cap 15, WhatsHap made
+0.165 errors per 10{,}000 links, LongPhase 0.150 and HiPhase 0.052.
+
+\section{Q2: when to trust a phased link}
+
+Phasers report a phase with no error rate. The VCF format has a field for
+one (\code{PQ}); WhatsHap, HiPhase and LongPhase leave it empty.
+
+\paragraph{Method.} Each link between neighbouring variants gets a score from
+the reads that support and contradict it. Learn then Test (Angelopoulos et
+al.) picks the loosest score cutoff such that, with 95 per cent confidence,
+at most a share $\beta$ of 100\,kb stretches holds a wrong trusted link. The
+cutoff is fitted on calibration people with an answer key and then applied,
+unchanged, to new people. Regions differ a lot, so each GIAB region type
+(easy, low mappability, tandem repeat, segmental duplication) gets its own
+cutoff.
+
+\paragraph{Results on new people.}
+\begin{itemize}
+\item One genome-wide cutoff failed on a new person: 18 of 18 cells broke on
+  HG001 (Test 2).
+\item One cutoff per region type held in all 582 easy-region test cells,
+  across relatives, a newer basecaller and 39 genomes of three ancestries,
+  while trusting over 99.5 per cent of easy links (Tests 3 to 5).
+\item Segmental duplications cannot be certified from one person:
+  certifying at $\beta$ needs at least $\ln(1/\delta)/\beta$ labelled
+  stretches from the same sequencing batch, 2{,}995 at $\beta=10^{-3}$, and
+  one genome has about 2{,}900 (proved).
+\item Pooling six people and trusting a link only when a single-sample
+  assembly agrees held in all 62 testable cells on two new people and in 36
+  of 36 on NA12878, trusting 78 to 96 per cent of duplication links (Tests 7
+  and 12).
+\end{itemize}
+
+\paragraph{Why promises break.} Pooling 21 people failed (163 of 360
+hard-region cells on five family members, Test 6),
+and the cause was the answer key: it labelled a link only where an assembly
+and the parents agreed, which keeps easy links, so cutoffs tuned on it held
+only on links like those. This was predicted and confirmed on 19 new people
+(Test 11: 0 of 2{,}052 cells broke on key-labelled links, 1{,}221 on all
+links). Over 37 certificate tests, every break came from test links outside
+the population the calibration labels came from, or from a new sequencing
+batch; every matched test had none.
+
+\section{Q3: phasing and a second omic layer}\label{sec:m1}
+
+Nanopore reads record 5mC methylation on the same molecule as the variant
+letters. At an imprinted DMR, one parent's copy is methylated, so the
+methylation of each phased copy says which parent it came from, and the
+phase carries that label to every variant of the block. This builds a
+parent-of-origin genome from one sequencing run, using the genome and the
+methylome together. A label can be wrong for two reasons: the DMR is not
+imprinted the listed way in this person (a methylome error), or the phase
+between the DMR and the variant is wrong (a phasing error).
+
+\paragraph{Development on HG002.} I haplotagged every read over the 383
+imprinted DMRs listed by Akbari et al.\ (eLife 2022) three ways (by the
+answer key, by WhatsHap, by LongPhase), measured each copy's methylation with
+\code{modkit}, and scored every carried label against the parents. Earlier
+(round 4), the label was wrong for 16.2 per cent of 198{,}729 variants. The
+error split cleanly by the DMR list's own evidence column
+(Table~\ref{tab:m1}): DMRs reported by two or more earlier studies named the
+right parent in 41 of 41 calls, single-study DMRs were wrong in 15 of 81, and
+every wrong call came from a single-study DMR. Near a replicated DMR the
+labels were almost all right; beyond 1\,Mb a third were wrong, because the
+phase accumulates switch errors with distance. A per-locus error certificate
+by Learn then Test was tried first and certified nothing at any distance, so
+it was dropped (\code{2026-12-01\_m1\_dev\_first.txt}).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{HG002 (development)} & \multicolumn{2}{c}{share of labels wrong, by distance from DMR}\\
+ & \makecell{DMRs\\called} & \makecell{name wrong\\parent} & under 100\,kb & 1\,Mb or more\\
+\midrule
+replicated DMRs, WhatsHap & 41 & 0 & 0.010 & 0.325\\
+replicated DMRs, LongPhase & 41 & 0 & 0.000 & 0.332\\
+single-study DMRs, WhatsHap & 81 & 15 & 0.256 & 0.376\\
+single-study DMRs, LongPhase & 80 & 15 & 0.234 & 0.379\\
+\bottomrule
+\end{tabular}
+\caption{Parent of origin from methylation on HG002 Nanopore
+(\code{2026-12-01\_m1\_dev.txt}). Replicated: the DMR table names two or more
+earlier studies (68 of 383 DMRs).}
+\label{tab:m1}
+\end{table}
+
+\paragraph{Registered test (M1).} The split above was chosen after seeing
+HG002, so I registered three predictions and pushed them to the public
+repository before reading any methylation of two new people, HG001 and HG005
+(\code{docs/design/m1-pofo-distance.md}): replicated DMRs rarely name the
+wrong parent (M1-1), single-study DMRs do in at least 5 per cent of calls
+(M1-2), and replicated-DMR labels are wrong for at most 3 per cent of
+variants under 100\,kb and at least 10 per cent beyond 1\,Mb (M1-3), in each
+of the 4 (person, phaser) cells.
+
+\MOneResults
+
+\paragraph{What this means for multi-omics.} A per-copy result in a second
+layer is only as good as the per-copy assignment under it. Here the larger
+error near the DMR came from the methylome side (which DMRs are truly
+imprinted in a person), and the larger error far away came from the phase.
+Both can be measured, and both have a simple guard: use replicated DMRs, and
+report labels with their distance from the DMR.
+
+\section{Limits}
+
+\begin{itemize}
+\item Optimal read selection helped only at cap 3; most selection results are
+  on HG002, with HG005 replicating HiFi, and only single-letter sites inside
+  the benchmark region were scored.
+\item The certificate assumes independent 100\,kb stretches; in hard regions
+  wrong stretches clump (181 of 576 tests), though 200 and 300\,kb stretches
+  changed no decision.
+\item The assembly rule needs HiFi reads at full depth and an assembly per
+  person. NA12877 and NA12878 are related to calibration people; HG005, the
+  unrelated test person, has no indel answer key.
+\item M1's distance statement is about shares of variants, not a
+  certificate: one switch error flips every label beyond it, so labels in a
+  block are not independent. M1 used one DMR list and one Nanopore release.
+\item The registration times of Tests 1 to 12 are the author's git record
+  (the ledger shows order and content, not an independent timestamp); M1's is
+  on GitHub's public record.
+\end{itemize}
+
+\section{How to check this report}
+
+\begin{itemize}
+\item \code{python3 -m pytest}: 470 tests, including randomised differential
+  tests of every fast solver against exhaustive oracles.
+\item \code{python3 scripts/check\_report\_numbers.py}: checks that each main
+  number is still at its run file and line.
+\item \code{docs/design/REGISTRATIONS.md} and the \code{registrations} branch:
+  each registered rule as first committed.
+\item \code{report.pdf}: the long version, with the primer, Tests 1 to 12,
+  and every idea that failed.
+\end{itemize}
+
+\end{document}
