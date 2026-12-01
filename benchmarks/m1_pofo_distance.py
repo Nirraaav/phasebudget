@@ -22,7 +22,8 @@ class: replicated (the table's Reference column names two or more studies) or
 single-study. A label is wrong when it names the other allele than the
 parental truth: v5.0q oriented by trio transmission (HG002, as in W2), GIAB's
 trio transmission truth (HG005), the Platinum Pedigree truthset oriented by
-NA12891 and NA12892's genotypes (NA12878). A called DMR names the wrong
+NA12891 and NA12892's genotypes in the 1000 Genomes high-coverage panel
+(NA12878). A called DMR names the wrong
 parent when more than half of its labelled variants within 5 kb of its middle
 are wrong; DMRs with none there are not judged.
 
@@ -116,12 +117,17 @@ def write_truth_vcf(chrom: str, pat: dict, out: Path) -> Path:
 
 
 def pedigree_transmission(chrom: str, variants) -> list:
-    """NA12878's paternal allele from her parents' genotypes where one parent is homozygous."""
+    """NA12878's paternal allele from her parents' genotypes where one parent is homozygous.
+
+    The parents' genotypes come from the 1000 Genomes high-coverage panel's trio subset
+    (`scripts/kg_trios.py`); the Platinum Pedigree truthset has no NA12891 or NA12892
+    (amendment 1 of `docs/design/m1-pofo-distance.md`).
+    """
     import pysam
 
     want = {v: j for j, v in enumerate(variants)}
     out: list = [None] * len(variants)
-    path = common.PEDIGREE / "CEPH1463.GRCh38.family-truthset.ov.vcf.gz"
+    path = common.ROOT / "data" / "kg_panel" / "trios" / f"{chrom}.vcf.gz"
     with pysam.TabixFile(str(path)) as tabix:
         names = tabix.header[-1].split("\t")[9:]
         father, mother = 9 + names.index("NA12891"), 9 + names.index("NA12892")

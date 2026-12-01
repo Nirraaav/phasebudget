@@ -95,3 +95,21 @@ distance are reported and decide nothing.
   or not imprinted the listed way, in this person; M1 does not tell which.
 - HG001's parental truth is the Pedigree phase oriented by its G1 parents;
   sites where neither parent is homozygous do not orient it.
+
+## Amendment 1 (1 December 2026, 15:40)
+
+The HG001 test run stopped before scoring anything: the Platinum Pedigree
+truthset does not contain NA12891 or NA12892, so the orientation stated
+above could not be computed (`ValueError: 'NA12891' is not in list`). HG001's
+Pedigree phase is instead oriented by NA12891's and NA12892's genotypes in the
+1000 Genomes high-coverage phased panel (Byrska-Bishop et al. 2022), using
+the trio subset `data/kg_panel/trios/<chrom>.vcf.gz` built for W1
+(`scripts/kg_trios.py`). Nothing else changes. This amendment was written
+after the HG005 run finished and before its output or any HG001
+parent-of-origin label was read, and it was pushed to the public repository
+before the HG001 run restarted.
+
+Two operational changes, which do not change what is computed: the DMR reads
+were drawn one region at a time by `benchmarks/m1_draw.py`, because the
+single stream per chromosome of `w2_pofo.draw` kept failing on S3 for these
+flowcells, and each genome's run was retried until it exited cleanly.
